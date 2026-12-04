@@ -38,27 +38,14 @@ public class Analisis {
     /** Nombre del microarray con que se ha analizado la muestra. */
     private final String nombreMicroarray;
 
-    /** Fecha del análisis. */
-    private final LocalDate fecha;
+    /** Fecha del análisis, como texto en formato ISO-8601 (año-mes-día, por ejemplo, 2026-12-04). */
+    private final String fecha;
 
     /** Número de secuencias de la muestra analizada. */
     private final int numeroSecuencias;
 
     /** Número de secuencias que reconoce cada punto del chip, por el nombre de su reconocedor. */
     private final Map<String, Integer> recuentos;
-
-    /**
-     * Indica a {@link XMLEncoder} cómo guardar una fecha ({@link LocalDate}), que no sabe
-     * guardar por sí mismo: como la invocación {@code LocalDate.parse("2026-12-04")}, que
-     * vuelve a crear la fecha a partir de su texto. Basta con pasárselo con
-     * {@code setPersistenceDelegate(LocalDate.class, PERSISTENCIA_FECHAS)} antes de guardar.
-     */
-    static final PersistenceDelegate PERSISTENCIA_FECHAS = new PersistenceDelegate() {
-        @Override
-        protected Expression instantiate(Object fecha, Encoder salida) {
-            return new Expression(fecha, LocalDate.class, "parse", new Object[] { fecha.toString() });
-        }
-    };
 
     /**
      * Crea el resultado de un análisis. Normalmente no se invoca directamente, sino con
@@ -68,15 +55,17 @@ public class Analisis {
      * @param idMuestra identificador de la muestra analizada; no puede ser nulo ni estar en blanco
      * @param origen origen de la muestra; no puede ser nulo ni estar en blanco
      * @param nombreMicroarray nombre del microarray; no puede ser nulo ni estar en blanco
-     * @param fecha fecha del análisis; no puede ser nula
+     * @param fecha fecha del análisis, en formato ISO-8601 (año-mes-día, por ejemplo,
+     *              "2026-12-04", que es lo que devuelve {@code toString} de un {@link LocalDate});
+     *              no puede ser nula
      * @param numeroSecuencias número de secuencias de la muestra; no puede ser negativo
      * @param recuentos número de secuencias que reconoce cada punto del chip, por el nombre de
-     *                  su reconocedor, en el orden del chip; no puede ser nulo, ni tener
+     *                  su reconocedor; no puede ser nulo, ni tener
      *                  valores nulos, negativos o mayores que el número de secuencias
      * @throws Exception si alguno de los datos no es válido
      */
     @ConstructorProperties({ "idMuestra", "origen", "nombreMicroarray", "fecha", "numeroSecuencias", "recuentos" })
-    public Analisis(String idMuestra, String origen, String nombreMicroarray, LocalDate fecha, int numeroSecuencias,
+    public Analisis(String idMuestra, String origen, String nombreMicroarray, String fecha, int numeroSecuencias,
             Map<String, Integer> recuentos) throws Exception {
         if (idMuestra == null || idMuestra.isBlank() || origen == null || origen.isBlank()
                 || nombreMicroarray == null || nombreMicroarray.isBlank()) {
@@ -85,6 +74,11 @@ public class Analisis {
         }
         if (fecha == null) {
             throw new Exception("La fecha del análisis no puede ser nula");
+        }
+        try {
+            LocalDate.parse(fecha);
+        } catch (DateTimeParseException e) {
+            throw new Exception("La fecha del análisis no tiene el formato año-mes-día: " + fecha);
         }
         if (numeroSecuencias < 0) {
             throw new Exception("El número de secuencias no puede ser negativo: " + numeroSecuencias);
@@ -105,7 +99,7 @@ public class Analisis {
         this.nombreMicroarray = nombreMicroarray;
         this.fecha = fecha;
         this.numeroSecuencias = numeroSecuencias;
-        this.recuentos = new LinkedHashMap<String, Integer>(recuentos);
+        this.recuentos = new HashMap<String, Integer>(recuentos);
     }
 
     /**
@@ -138,9 +132,9 @@ public class Analisis {
     /**
      * Devuelve la fecha del análisis.
      *
-     * @return fecha del análisis
+     * @return fecha del análisis, en formato ISO-8601 (año-mes-día, por ejemplo, "2026-12-04")
      */
-    public LocalDate getFecha() {
+    public String getFecha() {
         return fecha;
     }
 
@@ -155,7 +149,7 @@ public class Analisis {
 
     /**
      * Devuelve el número de secuencias que reconoce cada punto del chip, por el nombre de su
-     * reconocedor, en el orden del chip.
+     * reconocedor.
      * <p>
      * Devuelve una copia del mapa: modificarla no cambia el análisis.
      * </p>
@@ -163,18 +157,18 @@ public class Analisis {
      * @return copia del mapa de recuentos
      */
     public Map<String, Integer> getRecuentos() {
-        return new LinkedHashMap<String, Integer>(recuentos);
+        return new HashMap<String, Integer>(recuentos);
     }
 
     /**
      * Devuelve los nombres de los reconocedores que han reconocido al menos un número mínimo
-     * de secuencias, en el orden del chip.
+     * de secuencias.
      *
      * @param minimo número mínimo de secuencias reconocidas
      * @return conjunto con los nombres de los reconocedores detectados
      */
     Set<String> detectados(int minimo) {
-        Set<String> detectados = new LinkedHashSet<String>();
+        Set<String> detectados = new HashSet<String>();
         for (String nombre : recuentos.keySet()) {
             if (recuentos.get(nombre) >= minimo) {
                 detectados.add(nombre);
@@ -187,10 +181,11 @@ public class Analisis {
      * Guarda el análisis en un fichero XML, con {@link XMLEncoder}. Si el fichero ya existe, lo
      * sustituye.
      * <p>
-     * {@link XMLEncoder} no sabe guardar fechas por sí mismo: antes de guardar el análisis hay
-     * que pasarle {@link #PERSISTENCIA_FECHAS}. Además, hay que cerrarlo al terminar (por
-     * ejemplo, creándolo en un {@code try} con recursos), porque escribe el final del
-     * documento al cerrarse; al cerrarse, cierra también el flujo de salida del fichero.
+     * El {@link XMLEncoder} se crea sobre el flujo de salida del fichero
+     * ({@code Files.newOutputStream(Path.of(ruta))}), y el análisis se escribe con
+     * {@code writeObject(this)}. Hay que cerrarlo al terminar (por ejemplo, creándolo en un
+     * {@code try} con recursos), porque escribe el final del documento al cerrarse; al
+     * cerrarse, cierra también el flujo de salida del fichero.
      * </p>
      *
      * @param ruta ruta del fichero
@@ -220,9 +215,9 @@ public class Analisis {
         try (XMLDecoder decodificador = new XMLDecoder(Files.newInputStream(Path.of(ruta)), null, errores::add)) {
             leido = decodificador.readObject();
         } catch (ArrayIndexOutOfBoundsException e) {
-            throw new Exception("El fichero " + ruta + " no contiene ningún objeto (¿se guardó sin"
-                    + " PERSISTENCIA_FECHAS, o sin que la clase Analisis fuera pública? Al guardarlo,"
-                    + " XMLEncoder escribe en la consola el motivo)");
+            throw new Exception("El fichero " + ruta + " no contiene ningún objeto (¿se guardó sin que"
+                    + " la clase Analisis fuera pública? Al guardarlo, XMLEncoder escribe en la consola el"
+                    + " motivo)");
         }
         if (!errores.isEmpty()) {
             throw new Exception("No se puede leer el análisis del fichero " + ruta + ": " + errores.get(0));
@@ -235,7 +230,7 @@ public class Analisis {
 
     /**
      * Devuelve un resumen del análisis: la muestra, el microarray, la fecha y el número de
-     * secuencias que reconoce cada punto del chip.
+     * secuencias que reconoce cada punto del chip, por orden alfabético de sus nombres.
      *
      * @return resumen del análisis en varias líneas
      */
@@ -245,7 +240,9 @@ public class Analisis {
                 + nombreMicroarray + "\n"
                 + "Fecha del análisis: " + fecha + "\n"
                 + "Secuencias analizadas: " + numeroSecuencias + "\n";
-        for (String nombre : recuentos.keySet()) {
+        List<String> nombres = new ArrayList<String>(recuentos.keySet());
+        Collections.sort(nombres);
+        for (String nombre : nombres) {
             texto += "  " + nombre + ": " + recuentos.get(nombre) + "\n";
         }
         return texto;

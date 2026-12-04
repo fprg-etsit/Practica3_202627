@@ -65,13 +65,15 @@ class LectorFasta {
      *                   identificador o el origen no son válidos
      */
     Muestra<Lectura> leerLecturas(String id, String origen, BufferedReader entrada) throws Exception {
-        Map<String, String> registros = leerRegistros(entrada);
+        List<String> identificadores = new ArrayList<String>();
+        List<String> secuencias = new ArrayList<String>();
+        leerRegistros(entrada, identificadores, secuencias);
         List<Lectura> lecturas = new ArrayList<Lectura>();
-        for (String idLectura : registros.keySet()) {
+        for (int i = 0; i < identificadores.size(); i++) {
             try {
-                lecturas.add(new Lectura(idLectura, registros.get(idLectura)));
+                lecturas.add(new Lectura(identificadores.get(i), secuencias.get(i)));
             } catch (Exception e) {
-                avisos.add("Se descarta el registro " + idLectura + ": " + e.getMessage());
+                avisos.add("Se descarta el registro " + identificadores.get(i) + ": " + e.getMessage());
             }
         }
         return new Muestra<Lectura>(id, origen, lecturas);
@@ -88,13 +90,15 @@ class LectorFasta {
      *                   identificador o el origen no son válidos
      */
     Muestra<Proteina> leerProteinas(String id, String origen, BufferedReader entrada) throws Exception {
-        Map<String, String> registros = leerRegistros(entrada);
+        List<String> identificadores = new ArrayList<String>();
+        List<String> secuencias = new ArrayList<String>();
+        leerRegistros(entrada, identificadores, secuencias);
         List<Proteina> proteinas = new ArrayList<Proteina>();
-        for (String idProteina : registros.keySet()) {
+        for (int i = 0; i < identificadores.size(); i++) {
             try {
-                proteinas.add(new Proteina(idProteina, registros.get(idProteina)));
+                proteinas.add(new Proteina(identificadores.get(i), secuencias.get(i)));
             } catch (Exception e) {
-                avisos.add("Se descarta el registro " + idProteina + ": " + e.getMessage());
+                avisos.add("Se descarta el registro " + identificadores.get(i) + ": " + e.getMessage());
             }
         }
         return new Muestra<Proteina>(id, origen, proteinas);
@@ -110,32 +114,35 @@ class LectorFasta {
      * @throws Exception si no se puede leer el texto o no tiene formato FASTA
      */
     List<Sonda> leerSondas(BufferedReader entrada) throws Exception {
-        Map<String, String> registros = leerRegistros(entrada);
+        List<String> identificadores = new ArrayList<String>();
+        List<String> secuencias = new ArrayList<String>();
+        leerRegistros(entrada, identificadores, secuencias);
         List<Sonda> sondas = new ArrayList<Sonda>();
-        for (String nombre : registros.keySet()) {
+        for (int i = 0; i < identificadores.size(); i++) {
             try {
-                sondas.add(new Sonda(nombre, registros.get(nombre)));
+                sondas.add(new Sonda(identificadores.get(i), secuencias.get(i)));
             } catch (Exception e) {
-                avisos.add("Se descarta el registro " + nombre + ": " + e.getMessage());
+                avisos.add("Se descarta el registro " + identificadores.get(i) + ": " + e.getMessage());
             }
         }
         return sondas;
     }
 
     /**
-     * Lee los registros de un texto con formato FASTA y los devuelve en un mapa que asocia el
-     * identificador de cada registro con su secuencia, en el orden del texto. Los registros
-     * con un identificador repetido se descartan, con un aviso.
+     * Lee los registros de un texto con formato FASTA, en el orden del texto, y añade a las
+     * listas el identificador y la secuencia de cada uno: la secuencia de la posición i es la
+     * del identificador de la posición i. Los registros con un identificador repetido se
+     * descartan, con un aviso.
      */
-    private Map<String, String> leerRegistros(BufferedReader entrada) throws Exception {
+    private void leerRegistros(BufferedReader entrada, List<String> identificadores, List<String> secuencias)
+            throws Exception {
         avisos.clear();
-        Map<String, String> registros = new LinkedHashMap<String, String>();
         String id = null;
         String secuencia = "";
         String linea = entrada.readLine();
         while (linea != null) {
             if (linea.startsWith(">")) {
-                guardarRegistro(registros, id, secuencia);
+                guardarRegistro(identificadores, secuencias, id, secuencia);
                 id = identificador(linea);
                 secuencia = "";
             } else if (id == null && !linea.isBlank()) {
@@ -146,22 +153,26 @@ class LectorFasta {
             }
             linea = entrada.readLine();
         }
-        guardarRegistro(registros, id, secuencia);
-        return registros;
+        guardarRegistro(identificadores, secuencias, id, secuencia);
     }
 
-    /** Guarda un registro en el mapa si su identificador no está repetido; si lo está, anota un aviso. */
-    private void guardarRegistro(Map<String, String> registros, String id, String secuencia) throws Exception {
+    /**
+     * Añade a las listas el identificador y la secuencia de un registro si su identificador no
+     * está repetido; si lo está, anota un aviso.
+     */
+    private void guardarRegistro(List<String> identificadores, List<String> secuencias, String id, String secuencia)
+            throws Exception {
         if (id == null) {
             return;
         }
         if (secuencia.isEmpty()) {
             throw new Exception("El registro " + id + " no tiene secuencia");
         }
-        if (registros.containsKey(id)) {
+        if (identificadores.contains(id)) {
             avisos.add("Se descarta el registro " + id + ": identificador repetido");
         } else {
-            registros.put(id, secuencia);
+            identificadores.add(id);
+            secuencias.add(secuencia);
         }
     }
 

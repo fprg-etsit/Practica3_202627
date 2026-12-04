@@ -62,13 +62,13 @@ class Microarray<S extends Secuencia> {
             throw new Exception("El microarray " + nombre + " tiene que tener al menos un reconocedor");
         }
         Set<String> nombres = new HashSet<String>();
-        for (Reconocedor<S> reconocedor : reconocedores) {
-            if (reconocedor == null) {
+        for (int i = 0; i < reconocedores.size(); i++) {
+            if (reconocedores.get(i) == null) {
                 throw new Exception("El microarray " + nombre + " tiene un reconocedor nulo");
             }
-            if (!nombres.add(reconocedor.getNombre())) {
+            if (!nombres.add(reconocedores.get(i).getNombre())) {
                 throw new Exception("El microarray " + nombre + " tiene dos reconocedores con el nombre "
-                        + reconocedor.getNombre());
+                        + reconocedores.get(i).getNombre());
             }
         }
         this.nombre = nombre;
@@ -145,14 +145,16 @@ class Microarray<S extends Secuencia> {
     /**
      * Cuenta cuántas secuencias de una muestra reconoce cada reconocedor del chip.
      * <p>
-     * Devuelve un mapa con una entrada por reconocedor, en el orden del chip (fila a fila): la
-     * clave es el nombre del reconocedor, y el valor, el número de secuencias de la muestra que
-     * reconoce (0 si no reconoce ninguna).
+     * Devuelve un mapa ({@link HashMap}) con una entrada por reconocedor: la clave es el nombre
+     * del reconocedor, y el valor, el número de secuencias de la muestra que reconoce (0 si no
+     * reconoce ninguna).
      * </p>
      * <p>
      * {@link Reconocedor#reconoce(Secuencia)} puede lanzar una excepción. Como en la práctica
      * 2, este método la captura: si no se puede saber si un reconocedor reconoce una secuencia,
-     * no se cuenta.
+     * no se cuenta, y se escribe en la salida de errores ({@code System.err.println}) un mensaje
+     * con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo:
+     * {@code No se sabe si VirusA reconoce una secuencia: …}.
      * </p>
      *
      * @param muestra muestra que se analiza (puede asumir que nunca es null)
@@ -174,7 +176,7 @@ class Microarray<S extends Secuencia> {
      *                   devuelve null)
      */
     Analisis analizar(Muestra<S> muestra) throws Exception {
-        return new Analisis(muestra.getId(), muestra.getOrigen(), nombre, LocalDate.now(),
+        return new Analisis(muestra.getId(), muestra.getOrigen(), nombre, LocalDate.now().toString(),
                 muestra.getNumeroSecuencias(), contar(muestra));
     }
 

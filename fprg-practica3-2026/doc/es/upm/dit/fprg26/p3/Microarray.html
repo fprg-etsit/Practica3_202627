@@ -340,14 +340,16 @@ Devuelve una copia de la lista: modificarla no cambia el microarray.
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">contar</span><wbr><span class="parameters">(<a href="Muestra.html" title="class in es.upm.dit.fprg26.p3">Muestra</a>&lt;<a href="#type-param-S" title="type parameter in Microarray">S</a>&gt;&nbsp;muestra)</span></div>
 <div class="block">Cuenta cuántas secuencias de una muestra reconoce cada reconocedor del chip.
 <p>
-Devuelve un mapa con una entrada por reconocedor, en el orden del chip (fila a fila): la
-clave es el nombre del reconocedor, y el valor, el número de secuencias de la muestra que
-reconoce (0 si no reconoce ninguna).
+Devuelve un mapa (<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html" title="class or interface in java.util" class="external-link"><code>HashMap</code></a>) con una entrada por reconocedor: la clave es el nombre
+del reconocedor, y el valor, el número de secuencias de la muestra que reconoce (0 si no
+reconoce ninguna).
 </p>
 <p>
 <a href="Reconocedor.html#reconoce(S)"><code>Reconocedor.reconoce(Secuencia)</code></a> puede lanzar una excepción. Como en la práctica
 2, este método la captura: si no se puede saber si un reconocedor reconoce una secuencia,
-no se cuenta.
+no se cuenta, y se escribe en la salida de errores (<code>System.err.println</code>) un mensaje
+con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo:
+<code>No se sabe si VirusA reconoce una secuencia: …</code>.
 </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>

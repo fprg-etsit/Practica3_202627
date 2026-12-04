@@ -45,14 +45,4 @@ class FiltroLongitudMinima<S extends Secuencia> implements Filtro<S> {
     public boolean acepta(S secuencia) {
         return secuencia.getLongitud() >= longitudMinima;
     }
-
-    /**
-     * Devuelve una descripción del filtro.
-     *
-     * @return descripción del filtro, por ejemplo, "longitud ≥ 30"
-     */
-    @Override
-    public String toString() {
-        return "longitud ≥ " + longitudMinima;
-    }
 }

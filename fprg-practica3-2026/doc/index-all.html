@@ -95,7 +95,7 @@ filtro.</div>
 se leyó, con qué chip y en qué fecha se analizó, cuántas secuencias tenía y cuántas
 reconoció cada punto del chip.</div>
 </dd>
-<dt><a href="es/upm/dit/fprg26/p3/Analisis.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.time.LocalDate,int,java.util.Map)" class="member-name-link">Analisis(String, String, String, LocalDate, int, Map)</a> - Constructor for class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Analisis.html" title="class in es.upm.dit.fprg26.p3">Analisis</a></dt>
+<dt><a href="es/upm/dit/fprg26/p3/Analisis.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,java.util.Map)" class="member-name-link">Analisis(String, String, String, String, int, Map)</a> - Constructor for class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Analisis.html" title="class in es.upm.dit.fprg26.p3">Analisis</a></dt>
 <dd>
 <div class="block">Crea el resultado de un análisis.</div>
 </dd>
@@ -195,7 +195,7 @@ la consola ✓ (correcto) o ✗ (incorrecto, con los dos valores).</div>
 <dt><a href="es/upm/dit/fprg26/p3/Analisis.html#detectados(int)" class="member-name-link">detectados(int)</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Analisis.html" title="class in es.upm.dit.fprg26.p3">Analisis</a></dt>
 <dd>
 <div class="block">Devuelve los nombres de los reconocedores que han reconocido al menos un número mínimo
-de secuencias, en el orden del chip.</div>
+de secuencias.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:E">E</h2>
@@ -516,7 +516,7 @@ ocupa una posición: p = 10<sup>−q/10</sup>, siendo q su calidad Phred.</div>
 <dt><a href="es/upm/dit/fprg26/p3/Analisis.html#getRecuentos()" class="member-name-link">getRecuentos()</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Analisis.html" title="class in es.upm.dit.fprg26.p3">Analisis</a></dt>
 <dd>
 <div class="block">Devuelve el número de secuencias que reconoce cada punto del chip, por el nombre de su
-reconocedor, en el orden del chip.</div>
+reconocedor.</div>
 </dd>
 <dt><a href="es/upm/dit/fprg26/p3/Muestra.html#getSecuencia(int)" class="member-name-link">getSecuencia(int)</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Muestra.html" title="class in es.upm.dit.fprg26.p3">Muestra</a></dt>
 <dd>
@@ -762,12 +762,6 @@ muestras de lecturas sin calidad, como las de un fichero FASTA (<code>.fna</code
 fichero FASTQ: cada sonda se envuelve en un <a href="es/upm/dit/fprg26/p3/ReconocedorFiable.html" title="class in es.upm.dit.fprg26.p3"><code>ReconocedorFiable</code></a>, que solo da por
 buenos los encajes con una fiabilidad mínima.</div>
 </dd>
-<dt><a href="es/upm/dit/fprg26/p3/Analisis.html#PERSISTENCIA_FECHAS" class="member-name-link">PERSISTENCIA_FECHAS</a> - Static variable in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Analisis.html" title="class in es.upm.dit.fprg26.p3">Analisis</a></dt>
-<dd>
-<div class="block">Indica a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/beans/XMLEncoder.html" title="class or interface in java.beans" class="external-link"><code>XMLEncoder</code></a> cómo guardar una fecha (<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link"><code>LocalDate</code></a>), que no sabe
-guardar por sí mismo: como la invocación <code>LocalDate.parse("2026-12-04")</code>, que
-vuelve a crear la fecha a partir de su texto.</div>
-</dd>
 <dt><a href="es/upm/dit/fprg26/p3/Proteina.html" class="type-name-link" title="class in es.upm.dit.fprg26.p3">Proteina</a> - Class in <a href="es/upm/dit/fprg26/p3/package-summary.html">es.upm.dit.fprg26.p3</a></dt>
 <dd>
 <div class="block">Una proteína: una secuencia de aminoácidos, por ejemplo, de un fichero FASTA de proteínas
@@ -931,17 +925,13 @@ GATTACA (exacta), GANTACA (con N) y GAYTRCA (con Y y R).</div>
 <dt><a href="es/upm/dit/fprg26/p3/Analisis.html#toString()" class="member-name-link">toString()</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/Analisis.html" title="class in es.upm.dit.fprg26.p3">Analisis</a></dt>
 <dd>
 <div class="block">Devuelve un resumen del análisis: la muestra, el microarray, la fecha y el número de
-secuencias que reconoce cada punto del chip.</div>
+secuencias que reconoce cada punto del chip, por orden alfabético de sus nombres.</div>
 </dd>
 <dt><a href="es/upm/dit/fprg26/p3/CodigoGenetico.html#toString()" class="member-name-link">toString()</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/CodigoGenetico.html" title="class in es.upm.dit.fprg26.p3">CodigoGenetico</a></dt>
 <dd>
 <div class="block">Devuelve una descripción del código genético.</div>
 </dd>
 <dt><a href="es/upm/dit/fprg26/p3/FiltroErroresEsperados.html#toString()" class="member-name-link">toString()</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/FiltroErroresEsperados.html" title="class in es.upm.dit.fprg26.p3">FiltroErroresEsperados</a></dt>
-<dd>
-<div class="block">Devuelve una descripción del filtro.</div>
-</dd>
-<dt><a href="es/upm/dit/fprg26/p3/FiltroLongitudMinima.html#toString()" class="member-name-link">toString()</a> - Method in class es.upm.dit.fprg26.p3.<a href="es/upm/dit/fprg26/p3/FiltroLongitudMinima.html" title="class in es.upm.dit.fprg26.p3">FiltroLongitudMinima</a></dt>
 <dd>
 <div class="block">Devuelve una descripción del filtro.</div>
 </dd>

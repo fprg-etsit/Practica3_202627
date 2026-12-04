@@ -46,8 +46,12 @@ final class VentanaAnalisis {
     private static final String MOTIVOS = "Motivos de PROSITE (" + DatosEjemplo.MOTIVOS + ")";
     private static final String OTRO_CHIP = "Otro chip: un fichero .fna de sondas o PROSITE de motivos…";
 
-    /** Resultado de un análisis, con lo necesario para mostrarlo. */
-    private record Resultado(Analisis analisis, List<String> patrones, int columnas, String informe) {
+    /**
+     * Resultado de un análisis, con lo necesario para mostrarlo: los nombres y los patrones de
+     * los reconocedores, en el orden del chip (los recuentos del análisis no tienen orden).
+     */
+    private record Resultado(Analisis analisis, List<String> nombres, List<String> patrones, int columnas,
+            String informe) {
     }
 
     /** Reconocedores de un chip: sondas o motivos (solo una de las dos listas no es null). */
@@ -362,17 +366,20 @@ final class VentanaAnalisis {
     }
 
     private static Resultado resultado(Analisis analisis, Chip elegido, String informe) {
+        List<String> nombres = new ArrayList<String>();
         List<String> patrones = new ArrayList<String>();
         if (elegido.sondas() != null) {
             for (Sonda sonda : elegido.sondas()) {
+                nombres.add(sonda.getNombre());
                 patrones.add(sonda.getPatron());
             }
         } else {
             for (Motivo motivo : elegido.motivos()) {
+                nombres.add(motivo.getNombre());
                 patrones.add(motivo.getPatron());
             }
         }
-        return new Resultado(analisis, patrones, DatosEjemplo.columnasPara(patrones.size()), informe);
+        return new Resultado(analisis, nombres, patrones, DatosEjemplo.columnasPara(patrones.size()), informe);
     }
 
     /**
@@ -444,16 +451,31 @@ final class VentanaAnalisis {
     private void mostrar(Resultado resultado) {
         ultimo = resultado.analisis();
         guardar.setEnabled(true);
-        mostrarAnalisis(resultado.analisis(), resultado.patrones(), resultado.columnas(), resultado.informe());
+        mostrarAnalisis(resultado.analisis(), resultado.nombres(), resultado.patrones(), resultado.columnas(),
+                resultado.informe());
         estado.setText("Analizada la muestra " + ultimo.getIdMuestra() + " con " + ultimo.getNombreMicroarray());
     }
 
-    private void mostrarAnalisis(Analisis analisis, List<String> patrones, int columnas, String informe) {
+    /**
+     * Muestra un análisis. Los puntos del chip se colocan en el orden de los nombres; si no se
+     * conocen (un análisis leído de un fichero, sin su chip), por orden alfabético.
+     */
+    private void mostrarAnalisis(Analisis analisis, List<String> nombres, List<String> patrones, int columnas,
+            String informe) {
         Map<String, Integer> recuentos = analisis.getRecuentos();
-        panel.mostrar(new ArrayList<String>(recuentos.keySet()), patrones, new ArrayList<Integer>(recuentos.values()), columnas,
-                analisis.getNumeroSecuencias());
-        texto.setText(informe + "\n" + analisis + "\nDetectados (al menos una secuencia): " + analisis.detectados(1)
-                + "\n");
+        List<String> orden = nombres;
+        if (orden == null) {
+            orden = new ArrayList<String>(recuentos.keySet());
+            Collections.sort(orden);
+        }
+        List<Integer> enOrden = new ArrayList<Integer>();
+        for (String nombre : orden) {
+            enOrden.add(recuentos.get(nombre));
+        }
+        panel.mostrar(orden, patrones, enOrden, columnas, analisis.getNumeroSecuencias());
+        List<String> detectados = new ArrayList<String>(analisis.detectados(1));
+        Collections.sort(detectados);
+        texto.setText(informe + "\n" + analisis + "\nDetectados (al menos una secuencia): " + detectados + "\n");
         texto.setCaretPosition(0);
     }
 
@@ -490,7 +512,7 @@ final class VentanaAnalisis {
             Analisis analisis = Analisis.cargar(ruta);
             ultimo = analisis;
             guardar.setEnabled(true);
-            mostrarAnalisis(analisis, null, DatosEjemplo.columnasPara(analisis.getRecuentos().size()),
+            mostrarAnalisis(analisis, null, null, DatosEjemplo.columnasPara(analisis.getRecuentos().size()),
                     "Análisis leído de " + ruta + "\n");
             estado.setText("Análisis leído de " + ruta);
         } catch (Throwable error) {

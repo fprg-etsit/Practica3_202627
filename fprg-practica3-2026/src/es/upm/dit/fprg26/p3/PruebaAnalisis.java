@@ -37,27 +37,25 @@ class PruebaAnalisis {
     private static void probarGuardarYCargar() {
         Comprobador.titulo("guardar y cargar");
         try {
-            Map<String, Integer> recuentos = new LinkedHashMap<String, Integer>();
+            Map<String, Integer> recuentos = new HashMap<String, Integer>();
             recuentos.put("VirusA", 6);
             recuentos.put("VirusB", 0);
             recuentos.put("ControlPositivo", 10);
-            Analisis analisis = new Analisis("M1", "datos/m1.fastq", "Panel", LocalDate.of(2026, 12, 4), 34, recuentos);
+            Analisis analisis = new Analisis("M1", "datos/m1.fastq", "Panel", "2026-12-04", 34, recuentos);
             Path fichero = Files.createTempFile("analisis", ".xml");
             analisis.guardar(fichero.toString());
             String xml = Files.readString(fichero);
             Comprobador.comprobar("el fichero es un documento XML de XMLEncoder", true,
                     xml.startsWith("<?xml") && xml.contains("java.beans.XMLDecoder"));
             Comprobador.comprobar("el fichero contiene un Analisis", true, xml.contains("es.upm.dit.fprg26.p3.Analisis"));
-            Comprobador.comprobar("la fecha se guarda con LocalDate.parse", true, xml.contains("method=\"parse\""));
+            Comprobador.comprobar("el fichero contiene la fecha", true, xml.contains("<string>2026-12-04</string>"));
             Analisis leido = Analisis.cargar(fichero.toString());
             Comprobador.comprobar("getIdMuestra() del análisis leído", "M1", leido.getIdMuestra());
             Comprobador.comprobar("getOrigen() del análisis leído", "datos/m1.fastq", leido.getOrigen());
             Comprobador.comprobar("getNombreMicroarray() del análisis leído", "Panel", leido.getNombreMicroarray());
-            Comprobador.comprobar("getFecha() del análisis leído", LocalDate.of(2026, 12, 4), leido.getFecha());
+            Comprobador.comprobar("getFecha() del análisis leído", "2026-12-04", leido.getFecha());
             Comprobador.comprobar("getNumeroSecuencias() del análisis leído", 34, leido.getNumeroSecuencias());
             Comprobador.comprobar("getRecuentos() del análisis leído", recuentos, leido.getRecuentos());
-            Comprobador.comprobar("orden de los recuentos del análisis leído", List.of("VirusA", "VirusB", "ControlPositivo"),
-                    new ArrayList<String>(leido.getRecuentos().keySet()));
             Files.delete(fichero);
         } catch (Exception e) {
             Comprobador.fallo("No debería lanzar excepción: " + e);
@@ -115,7 +113,7 @@ class PruebaAnalisis {
     /** Comprueba el número de secuencias de un análisis y sus recuentos, en el orden del chip. */
     private static void probarAnalisis(String descripcion, Analisis analisis, int secuencias, List<Integer> recuentos) {
         Comprobador.comprobar(descripcion + ": secuencias", secuencias, analisis.getNumeroSecuencias());
-        Map<String, Integer> esperados = new LinkedHashMap<String, Integer>();
+        Map<String, Integer> esperados = new HashMap<String, Integer>();
         List<String> nombres = recuentos.size() == SONDAS.size() ? SONDAS : MOTIVOS;
         for (int i = 0; i < recuentos.size(); i++) {
             esperados.put(nombres.get(i), recuentos.get(i));

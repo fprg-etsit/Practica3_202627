@@ -72,7 +72,7 @@ class PruebaMicroarray {
             Comprobador.comprobar("getIdMuestra()", "Prueba", analisis.getIdMuestra());
             Comprobador.comprobar("getNombreMicroarray()", "Chip de prueba", analisis.getNombreMicroarray());
             Comprobador.comprobar("getNumeroSecuencias()", 3, analisis.getNumeroSecuencias());
-            Comprobador.comprobar("getFecha()", LocalDate.now(), analisis.getFecha());
+            Comprobador.comprobar("getFecha()", LocalDate.now().toString(), analisis.getFecha());
             Comprobador.comprobar("detectados(2)", Set.of("Con N", "Con Y y R"), analisis.detectados(2));
         } catch (Exception e) {
             Comprobador.fallo("No debería lanzar excepción: " + e);
@@ -82,8 +82,9 @@ class PruebaMicroarray {
     // Métodos auxiliares: cada uno comprueba un caso, y también le pueden servir para sus pruebas
 
     /**
-     * Comprueba los recuentos de un chip con una muestra: los nombres de los reconocedores, en
-     * el orden del chip, y su número de secuencias reconocidas.
+     * Comprueba los recuentos de un chip con una muestra: el número de secuencias que reconoce
+     * cada reconocedor, por su nombre. Los nombres y los recuentos esperados se indican en dos
+     * listas, en el mismo orden; el mapa que devuelve contar puede tener cualquier orden.
      */
     private static <S extends Secuencia> void probarContar(String descripcion, Microarray<S> chip,
             Muestra<S> muestra, List<String> nombres, List<Integer> recuentos) {
@@ -93,9 +94,11 @@ class PruebaMicroarray {
                 Comprobador.fallo(descripcion + ": contar devuelve null");
                 return;
             }
-            Comprobador.comprobar(descripcion + ": nombres, en el orden del chip", nombres,
-                    new ArrayList<String>(obtenido.keySet()));
-            Comprobador.comprobar(descripcion + ": recuentos", recuentos, new ArrayList<Integer>(obtenido.values()));
+            Map<String, Integer> esperados = new HashMap<String, Integer>();
+            for (int i = 0; i < nombres.size(); i++) {
+                esperados.put(nombres.get(i), recuentos.get(i));
+            }
+            Comprobador.comprobar(descripcion + ": recuentos", esperados, obtenido);
         } catch (RuntimeException e) {
             Comprobador.fallo(descripcion + ": contar lanza una excepción inesperada, " + e);
         }

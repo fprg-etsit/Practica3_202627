@@ -13,7 +13,7 @@ package es.upm.dit.fprg26.p3;
 class FiltroErroresEsperados implements Filtro<LecturaConCalidad> {
 
     /** Número máximo de errores esperados de las lecturas aceptadas. */
-    private double erroresMaximos;
+    private final double erroresMaximos;
 
     /**
      * Crea un filtro por errores esperados.
@@ -23,7 +23,10 @@ class FiltroErroresEsperados implements Filtro<LecturaConCalidad> {
      * @throws Exception si el número máximo de errores es negativo
      */
     FiltroErroresEsperados(double erroresMaximos) throws Exception {
-        // TODO: desarrollar
+        if (erroresMaximos < 0) {
+            throw new Exception("El número máximo de errores esperados no puede ser negativo: " + erroresMaximos);
+        }
+        this.erroresMaximos = erroresMaximos;
     }
 
     /**

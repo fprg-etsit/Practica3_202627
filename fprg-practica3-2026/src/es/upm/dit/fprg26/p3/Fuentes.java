@@ -63,7 +63,7 @@ final class Fuentes {
     /**
      * Abre una dirección web para leer su contenido línea a línea, con {@link URLConnection}.
      * <p>
-     * Pasos:
+     * Pasos (los dos primeros se proporcionan hechos):
      * </p>
      * <ol>
      *   <li>Obtener la conexión: {@code URI.create(direccion).toURL().openConnection()}.</li>
@@ -84,7 +84,10 @@ final class Fuentes {
      *                   servidor no tiene esa dirección
      */
     static BufferedReader abrirUrl(String direccion) throws Exception {
-        // TODO: desarrollar
+        URLConnection conexion = URI.create(direccion).toURL().openConnection();
+        conexion.setConnectTimeout(TIEMPO_MAXIMO);
+        conexion.setReadTimeout(TIEMPO_MAXIMO);
+        // TODO: devolver el flujo de entrada de la conexión, envuelto en un BufferedReader
         return null;
     }
 
