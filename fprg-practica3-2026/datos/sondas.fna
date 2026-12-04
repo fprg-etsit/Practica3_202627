@@ -1,0 +1,24 @@
+>VirusA Virus A (sintetico)
+ACCGTTAGCTGA
+>VirusB Virus B, variantes 1 y 2 (sintetico)
+TTGRCATCCAGT
+>VirusC Virus C (sintetico)
+GGTACAAGTCCA
+>VirusH Virus H, variantes 1 y 2 (sintetico)
+TGGACTTRCAGA
+>BacteriaD Bacteria D (sintetica)
+CATTGGCANTTC
+>BacteriaE Bacteria E, cepas 1 y 2 (sintetica)
+AGYTCGGATACG
+>BacteriaI Bacteria I (sintetica)
+AACGGTCTYGAT
+>HongoF Hongo F (sintetico)
+TCAGGCTTAACG
+>ParasitoG Parasito G (sintetico)
+GTACCRYAGTCA
+>HongoJ Hongo J (sintetico)
+CTTAGNCCAGTA
+>ControlPositivo Control positivo: presente en todas las muestras
+CTGACCTGAGTC
+>ControlNegativo Control negativo: no deberia detectarse nunca
+CGCGTATACGCG

@@ -1,0 +1,44 @@
+CC   Panel de motivos de la practica 3 de FPRG, con el formato de la base de datos
+CC   PROSITE. Los patrones (lineas PA) y los numeros de acceso (lineas AC) son los de
+CC   PROSITE (https://prosite.expasy.org); las descripciones son propias.
+//
+ID   ASN_GLYCOSYLATION; PATTERN.
+AC   PS00001;
+DE   Sitio de N-glicosilacion.
+PA   N-{P}-[ST]-{P}.
+//
+ID   PKC_PHOSPHO_SITE; PATTERN.
+AC   PS00005;
+DE   Sitio de fosforilacion por la proteina quinasa C.
+PA   [ST]-x-[RK].
+//
+ID   CK2_PHOSPHO_SITE; PATTERN.
+AC   PS00006;
+DE   Sitio de fosforilacion por la caseina quinasa II.
+PA   [ST]-x(2)-[DE].
+//
+ID   MYRISTYL; PATTERN.
+AC   PS00008;
+DE   Sitio de N-miristoilacion.
+PA   G-{EDRKHPFYW}-x(2)-[STAGCN]-{P}.
+//
+ID   RGD; PATTERN.
+AC   PS00016;
+DE   Secuencia de adhesion celular.
+PA   R-G-D.
+//
+ID   ATP_GTP_A; PATTERN.
+AC   PS00017;
+DE   Sitio de union a ATP o GTP (P-loop).
+PA   [AG]-x(4)-G-K-[ST].
+//
+ID   ZINC_FINGER_C2H2_1; PATTERN.
+AC   PS00028;
+DE   Dedo de zinc de tipo C2H2.
+PA   C-x(2,4)-C-x(3)-[LIVMFYWC]-x(8)-H-x(3,5)-H.
+//
+ID   ER_TARGET; PATTERN.
+AC   PS00014;
+DE   Senal de retencion en el reticulo endoplasmatico.
+PA   [KRHQSA]-[DENQ]-E-L>.
+//

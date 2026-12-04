@@ -1,0 +1,24 @@
+@e1 valida
+GATTACAGATTACA
++
+IIIIIIIIIIIIII
+@e2 con U (una base de ARN)
+GAUUACA
++
+IIIIIII
+@e3 con menos calidades que bases
+GATTACA
++
+IIIII
+@e1 identificador repetido
+CCCCGGGG
++
+IIIIIIII
+@e4 en minusculas
+gattaca
++
+IIIIIII
+@e5 valida
+TTGACATCCAGT
++
+IIIIIIIIIIII
