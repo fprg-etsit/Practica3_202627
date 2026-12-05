@@ -494,7 +494,7 @@ final class VentanaAnalisis {
             Files.deleteIfExists(Path.of(ruta));
             ultimo.guardar(ruta);
             if (!Files.exists(Path.of(ruta)) || Files.size(Path.of(ruta)) == 0) {
-                throw new Exception("Analisis.guardar no ha escrito nada en " + ruta + ": ¿lo ha desarrollado?");
+                throw new Exception("Analisis.guardar no ha escrito nada en " + ruta + ": ¿lo ha desarrollado, y cierra el XMLEncoder?");
             }
             estado.setText("Análisis guardado en " + ruta);
         } catch (Throwable error) {

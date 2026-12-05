@@ -6,13 +6,15 @@ package es.upm.dit.fprg26.p3;
  * <p>
  * Sirve para cualquier tipo de secuencia (lecturas, lecturas con calidad o proteínas), porque
  * todas tienen longitud. Por eso, como {@link Muestra}, tiene entre paréntesis angulares
- * ({@code <} y {@code >}) el tipo de las secuencias que filtra, {@code S}, que tiene que ser el de la muestra que se filtra. Por
- * ejemplo, {@code new FiltroLongitudMinima<LecturaConCalidad>(30)} es un filtro para una
- * muestra leída de un fichero FASTQ ({@code Muestra<LecturaConCalidad>}).
+ * ({@code <} y {@code >}) el tipo de las secuencias que filtra, {@code S}, que tiene que ser
+ * el de la muestra que se filtra. Por ejemplo,
+ * {@code new FiltroLongitudMinima<LecturaConCalidad>(30)} es un filtro para una muestra leída
+ * de un fichero FASTQ ({@code Muestra<LecturaConCalidad>}).
  * </p>
  * <p>
- * Puede usarla como modelo para {@link FiltroErroresEsperados}, que no lleva tipo entre
- * paréntesis angulares ({@code <} y {@code >}) porque solo filtra lecturas con calidad.
+ * Puede usarla como modelo para {@link FiltroErroresEsperados}, que no tiene tipo genérico
+ * propio: solo filtra lecturas con calidad, así que implementa directamente
+ * {@code Filtro<LecturaConCalidad>}.
  * </p>
  *
  * @param <S> tipo de las secuencias que filtra

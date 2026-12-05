@@ -63,7 +63,7 @@ El código está en el paquete `es.upm.dit.fprg26.p3`.
 | `Secuencia` y `Reconocedor` (apartado 1), `Filtro` (apartado 3) | Las interfaces de la práctica | Estudiarlas: son las que implementan las demás clases |
 | `Lectura` y `Proteina` (apartado 1), `FiltroLongitudMinima` (apartado 3), `LectorFasta` (apartado 5) | Clases ya programadas que implementan las interfaces o leen ficheros | Estudiarlas: son el modelo de las que completará usted |
 | `Sonda` (apartado 1) | La sonda de la práctica 2 | Adaptarla para que implemente `Reconocedor<Lectura>` |
-| `LecturaConCalidad` (apartado 2), `FiltroErroresEsperados` y `Muestra` (apartado 3), `Microarray` (apartado 4), `LectorFastq` (apartado 5), `Fuentes` (apartado 6), `Analisis` (apartado 7; la habrá estudiado en el 4) | Las clases que completará usted | Completar los métodos que se indican en cada apartado |
+| `LecturaConCalidad` (apartado 2), `FiltroErroresEsperados` y `Muestra` (apartado 3), `Microarray` (apartado 4), `LectorFastq` (apartado 5), `Fuentes` (apartado 6), `Analisis` (apartado 7; en el 4 habrá estudiado `detectados`) | Las clases que completará usted | Completar los métodos que se indican en cada apartado |
 | `PruebaSonda` (apartado 1), `PruebaLecturaConCalidad` (apartado 2), `PruebaFiltros` (apartado 3), `PruebaMicroarray` (apartado 4), `PruebaLectorFastq` (apartado 5), `PruebaFuentes` (apartado 6), `PruebaAnalisis` (apartado 7) | Pruebas de cada apartado, con una muestra de casos | Ejecutarlas y añadir sus propios casos de prueba |
 | `PruebaConsola` (apartado 6) | Programa que lee una muestra FASTQ de la consola y la analiza | Ejecutarlo |
 | `PruebaInteractiva` (apartado 8) | Programa que abre la ventana del laboratorio | Ejecutarlo |
@@ -504,7 +504,7 @@ Para ello, la clase del objeto tiene que cumplir unas reglas: tiene que ser **p�
 
 Ejecute `PruebaInteractiva`. Se abrirá la ventana del laboratorio, en la que puede elegir:
 
-- la **muestra**: un fichero, una dirección web o la consola, y su formato. Si elige el formato automático, la ventana lo deduce de la extensión (`.fastq`, `.fq`, `.fna` o `.faa`) o del primer carácter (`@` o `>`); si no puede deducirlo, le pedirá que lo elija;
+- la **muestra**: un fichero, una dirección web o la consola, y su formato. Si elige el formato automático, la ventana lo deduce de la extensión (`.fastq`, `.fq`, `.fna` o `.faa`) o del primer carácter (`@`, en FASTQ); si no puede deducirlo (con `>` no sabe si son nucleótidos o proteínas), le pedirá que lo elija;
 - las **opciones de calidad**, para las muestras FASTQ: descartar las lecturas con demasiados errores esperados, enmascarar las bases de poca calidad o dar por buenos solo los encajes fiables;
 - el **chip**: el panel de patógenos (las sondas de `datos/sondas.fna`), el de motivos de proteínas (`datos/motivos.dat`), u otro fichero de sondas o de motivos.
 

@@ -11,10 +11,11 @@ import module java.base;
  * </p>
  * <p>
  * Todos los reconocedores de un chip buscan en el mismo tipo de secuencia, que se indica entre
- * paréntesis angulares ({@code <} y {@code >}): {@code Microarray<Lectura>} es un chip de sondas de ADN, y
- * {@code Microarray<Proteina>}, un panel de motivos de proteínas. Dentro de la clase, ese tipo
- * se llama {@code S}: los reconocedores son de tipo {@code Reconocedor<S>}. El código de la
- * clase no sabe si son sondas o motivos: solo usa los métodos de {@link Reconocedor}.
+ * paréntesis angulares ({@code <} y {@code >}): {@code Microarray<Lectura>} es un chip de
+ * sondas de ADN, y {@code Microarray<Proteina>}, un panel de motivos de proteínas. Dentro de
+ * la clase, ese tipo se llama {@code S}: los reconocedores son de tipo {@code Reconocedor<S>}.
+ * El código de la clase no sabe si son sondas o motivos: solo usa los métodos de
+ * {@link Reconocedor}.
  * </p>
  * <p>
  * Un chip analiza muestras de su mismo tipo de secuencia: un {@code Microarray<Lectura>},

@@ -56,7 +56,7 @@ class LectorProsite {
     /**
      * Lee los motivos de un texto con formato PROSITE.
      *
-     * @param entrada lector del texto (puede asumir que nunca es null); no se cierra
+     * @param entrada lector del texto (puede asumir que nunca es null)
      * @return lista con los motivos válidos, en el orden del texto
      * @throws Exception si no se puede leer el texto o alguna entrada de tipo {@code PATTERN}
      *                   no tiene nombre o patrón

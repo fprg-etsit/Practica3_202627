@@ -94,13 +94,15 @@ para descartar las lecturas demasiado cortas para contener el patrón de una son
 <p>
 Sirve para cualquier tipo de secuencia (lecturas, lecturas con calidad o proteínas), porque
 todas tienen longitud. Por eso, como <a href="Muestra.html" title="class in es.upm.dit.fprg26.p3"><code>Muestra</code></a>, tiene entre paréntesis angulares
-(<code>&lt;</code> y <code>&gt;</code>) el tipo de las secuencias que filtra, <code>S</code>, que tiene que ser el de la muestra que se filtra. Por
-ejemplo, <code>new FiltroLongitudMinima&lt;LecturaConCalidad&gt;(30)</code> es un filtro para una
-muestra leída de un fichero FASTQ (<code>Muestra&lt;LecturaConCalidad&gt;</code>).
+(<code>&lt;</code> y <code>&gt;</code>) el tipo de las secuencias que filtra, <code>S</code>, que tiene que ser
+el de la muestra que se filtra. Por ejemplo,
+<code>new FiltroLongitudMinima&lt;LecturaConCalidad&gt;(30)</code> es un filtro para una muestra leída
+de un fichero FASTQ (<code>Muestra&lt;LecturaConCalidad&gt;</code>).
 </p>
 <p>
-Puede usarla como modelo para <a href="FiltroErroresEsperados.html" title="class in es.upm.dit.fprg26.p3"><code>FiltroErroresEsperados</code></a>, que no lleva tipo entre
-paréntesis angulares (<code>&lt;</code> y <code>&gt;</code>) porque solo filtra lecturas con calidad.
+Puede usarla como modelo para <a href="FiltroErroresEsperados.html" title="class in es.upm.dit.fprg26.p3"><code>FiltroErroresEsperados</code></a>, que no tiene tipo genérico
+propio: solo filtra lecturas con calidad, así que implementa directamente
+<code>Filtro&lt;LecturaConCalidad&gt;</code>.
 </p></div>
 </div>
 </section>

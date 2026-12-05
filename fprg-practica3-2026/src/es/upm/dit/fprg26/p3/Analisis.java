@@ -208,7 +208,8 @@ public class Analisis {
      */
     static Analisis cargar(String ruta) throws Exception {
         if (Files.size(Path.of(ruta)) == 0) {
-            throw new Exception("El fichero " + ruta + " está vacío (¿se cerró el XMLEncoder al guardarlo?)");
+            throw new Exception("El fichero " + ruta
+                    + " está vacío (¿está desarrollado guardar, y cierra el XMLEncoder?)");
         }
         try (XMLDecoder decodificador = new XMLDecoder(Files.newInputStream(Path.of(ruta)))) {
             return (Analisis) decodificador.readObject();
