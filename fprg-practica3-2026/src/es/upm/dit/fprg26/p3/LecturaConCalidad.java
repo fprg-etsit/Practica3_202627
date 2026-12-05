@@ -110,7 +110,8 @@ class LecturaConCalidad extends Lectura {
 
     /**
      * Devuelve el número de <em>errores esperados</em> de la lectura: la suma de las
-     * probabilidades de error de todas sus bases.
+     * probabilidades de error de todas sus bases, que es el número de bases erróneas que cabe
+     * esperar en ella en promedio. No es estrictamente una probabilidad: puede ser mayor que 1.
      * <p>
      * Es el criterio con que se suelen descartar las lecturas poco fiables antes de
      * analizarlas (por ejemplo, las que tienen más de un error esperado). Por ejemplo, una
@@ -130,7 +131,8 @@ class LecturaConCalidad extends Lectura {
     /**
      * Devuelve la <em>fiabilidad</em> de un tramo de la lectura: la probabilidad de que
      * todas sus bases se hayan leído correctamente, que es el producto de 1 − p para cada
-     * base del tramo, siendo p su probabilidad de error.
+     * base del tramo, siendo p su probabilidad de error (suponiendo que los errores de las
+     * bases son independientes).
      * <p>
      * Sirve para saber si puede uno fiarse de un encaje: por ejemplo, si una sonda encaja a
      * partir de la posición 3 y su patrón tiene 6 símbolos, la fiabilidad del encaje es

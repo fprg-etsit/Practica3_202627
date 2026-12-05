@@ -20,10 +20,10 @@
   - [Actividades de la práctica](#actividades-de-la-práctica)
     - [Crear el proyecto en Eclipse](#crear-el-proyecto-en-eclipse)
     - [Explorar el proyecto](#explorar-el-proyecto)
-    - [1. Una sonda es un reconocedor](#1-una-sonda-es-un-reconocedor)
+    - [1. Una `Sonda` es un `Reconocedor`](#1-una-sonda-es-un-reconocedor)
     - [2. Calidades de las lecturas](#2-calidades-de-las-lecturas)
     - [3. Filtrar muestras](#3-filtrar-muestras)
-    - [4. Contar con un mapa](#4-contar-con-un-mapa)
+    - [4. Contar mediante un mapa](#4-contar-mediante-un-mapa)
     - [5. Leer ficheros FASTQ](#5-leer-ficheros-fastq)
     - [6. Abrir ficheros, direcciones web y la consola](#6-abrir-ficheros-direcciones-web-y-la-consola)
     - [7. Guardar el informe del análisis](#7-guardar-el-informe-del-análisis)
@@ -248,7 +248,7 @@ Irá estudiando las clases del proyecto a medida que las necesite, en cada apart
 > [!IMPORTANT]
 > **Sus propios casos de prueba.** Como en la práctica 2, cada clase de prueba comprueba una **muestra** de casos y escribe `✓` o `✗` en cada comprobación, con el resultado esperado y el obtenido. Aunque todas sus comprobaciones sean correctas, eso no garantiza que su código lo sea: añada sus propios casos en el método `pruebasPropias` de cada clase de prueba, con los métodos auxiliares de la propia clase (cada uno lleva un ejemplo). Si una prueba indica que su código lanza una «excepción inesperada» (por ejemplo, una `NullPointerException`), es la señal de un error: probablemente le falta alguna comprobación.
 
-### 1. Una sonda es un reconocedor
+### 1. Una `Sonda` es un `Reconocedor`
 
 Recuerde que una **interfaz** describe _qué sabe hacer_ un objeto, sin decir _cómo_: es una lista de cabeceras de métodos, y cada clase que la **implementa** (`implements`) programa esos métodos a su manera. En esta práctica, `Secuencia` y `Reconocedor` son interfaces, y la clase `Sonda` de la práctica 2 tiene que pasar a implementar `Reconocedor`.
 
@@ -263,7 +263,7 @@ Recuerde que una **interfaz** describe _qué sabe hacer_ un objeto, sin decir _c
    Y donde la interfaz dice `S`, cada clase escribe su tipo. Compare, por ejemplo, la cabecera de `encontrarEn` en la interfaz, `int encontrarEn(S secuencia)`, con la que tiene en `Sonda`, `int encontrarEn(Lectura lectura)`, y en `Motivo` (en la carpeta `auxiliar`), `int encontrarEn(Proteina proteina)`. La ventaja es que el compilador comprueba que no se mezclan los tipos: no deja, por ejemplo, buscar un motivo de proteínas en una lectura de ADN.
 
 > [!NOTE]
-> No necesita entender a fondo cómo se programa una interfaz con un tipo genérico: le basta con saber leer sus cabeceras, poniendo en lugar de `S` el tipo de secuencia de cada clase.
+> Es lo mismo que en el ejemplo de la interfaz `Comparable<T>` que se explicó en las transparencias. No necesita entenderlo en profundidad: le basta con saber leer las cabeceras de la interfaz, poniendo en lugar de `S` el tipo de secuencia de cada clase.
 
 3. Abra `Sonda.java`. Su cabecera dice ahora que implementa la interfaz `Reconocedor<Lectura>`, pero la clase todavía es la de la práctica 2: no cumple todo lo que exige la interfaz, y por eso no compila. Deje el ratón sobre cada error que marca Eclipse y lea su mensaje.
 
@@ -280,7 +280,7 @@ Recuerde que una **interfaz** describe _qué sabe hacer_ un objeto, sin decir _c
 6. **Desarrolle `public List<Integer> encontrarTodasEn(Lectura secuencia) throws Exception`**: devuelve una lista (`List<Integer>`) con **todas** las posiciones de la lectura en las que encaja el patrón, de menor a mayor, o una lista vacía si no encaja en ninguna. Por ejemplo, el patrón `TRC` encaja en la lectura `GATACATGCA` en las posiciones 2 y 6 (en sentido directo) y 7 (en sentido inverso): el método devuelve `[2, 6, 7]`. Tome como modelo `encontrarEn`: es igual, pero no devuelve solo la primera posición en que encaja el patrón, sino que añade cada una a una lista (`new ArrayList<Integer>()`) y sigue buscando.
 
 > [!NOTE]
-> Tenga en cuenta que `encontrarEn` recibe la lectura en el parámetro `lectura`, y que en `encontrarTodasEn` este parámetro puede tener otro nombre: Eclipse le da el de la interfaz, `secuencia`.
+> Tenga en cuenta que `encontrarEn` recibe la lectura en el parámetro `lectura`, y que en `encontrarTodasEn` este parámetro puede tener otro nombre (Eclipse le da el de la interfaz, `secuencia`).
 
 7. **Corrija el resto de errores** que marca Eclipse en `Sonda.java`.
 8. Ejecute `PruebaSonda`. Fíjese en su primera comprobación: guarda una sonda en una variable de tipo `Reconocedor<Lectura>`, y le pide su nombre, su patrón y dónde encaja. Esa línea solo compila si `Sonda` implementa la interfaz. Fíjese también en la última: busca con una sonda en una `LecturaConCalidad`, que verá en el apartado 2.
@@ -318,14 +318,17 @@ La clase `LecturaConCalidad` representa una lectura de un fichero FASTQ. Su cabe
 
 A partir de las calidades se puede decidir qué hacer con las lecturas poco fiables. En esta práctica verá tres formas de hacerlo:
 
-a) **Descartar** las lecturas con muchos **errores esperados** (la suma de las probabilidades de error de sus bases) antes de analizarlas. Es lo que hará el filtro `FiltroErroresEsperados` (apartado 3).
+a) **Descartar** las lecturas con muchos **errores esperados** antes de analizarlas. Es lo que hará el filtro `FiltroErroresEsperados` (apartado 3). Los errores esperados de una lectura son la suma de las probabilidades de error de sus bases: el número de bases erróneas que cabe esperar en promedio. No son estrictamente una probabilidad.
+
+> [!NOTE]
+> Sumar las probabilidades de error de las bases da el número medio de errores de la lectura, pero no la probabilidad de que tenga algún error, que no se calcula simplemente sumando. Lo estudiará en la asignatura de Estadística.
 
 b) **Enmascarar** las bases de poca calidad: sustituirlas por `N`, que no encaja con ninguna base de un patrón. Lo hace el método `enmascarar` de `LecturaConCalidad`.
 
 c) Dar por bueno un encaje solo si es **fiable**: si la probabilidad de que todas las bases que encajan se hayan leído bien es suficiente. Lo hace `ReconocedorFiable`.
 
 > [!WARNING]
-> Recuerde que los resultados de tipo `double` tienen errores de redondeo: por ejemplo, `0.1 + 0.2` no da exactamente `0.3`. Por eso las pruebas comparan los números reales con una pequeña tolerancia (lo hace `Comprobador.comprobar`), y no con `==`. Téngalo en cuenta si en su código necesita comprobar si dos números reales son iguales.
+> Recuerde que los resultados de tipo `double` tienen errores de redondeo: por ejemplo, `0.1 + 0.2` no da exactamente `0.3`. Por eso las pruebas comparan los números reales con una pequeña tolerancia (lo hace `Comprobador.comprobar`), y no con `==`. Téngalo en cuenta si en su código necesita comprobar si dos números reales son aproximadamente iguales.
 
 **Pasos:**
 
@@ -341,7 +344,7 @@ c) Dar por bueno un encaje solo si es **fiable**: si la probabilidad de que toda
 5. Ejecute `PruebaLecturaConCalidad`.
 
 > [!NOTE]
-> **Lo que puede usar una subclase.** En los métodos de `LecturaConCalidad` (los que desarrolla usted en el paso 2 y los que estudia en los pasos 3 y 4) puede usar sus propios atributos y métodos, y también los métodos de `Lectura`, porque una lectura con calidad es una lectura: por ejemplo, `getLongitud()`. Pero no puede usar los atributos de `Lectura`, porque son privados: para obtener sus valores, use sus accesores (`getId()`, `getSimbolos()`…).
+> **Lo que puede usar una subclase.** En los métodos de `LecturaConCalidad` (los que desarrolla usted en el paso 2 y los que estudia en los pasos 3 y 4) puede usar sus propios atributos y métodos, y también los métodos de `Lectura`, porque una lectura con calidad es una lectura: por ejemplo, `getLongitud()`. Pero no puede usar los atributos de `Lectura`, porque son privados (`private`): para obtener sus valores, use sus accesores (`getId()`, `getSimbolos()`…).
 
 ### 3. Filtrar muestras
 
@@ -373,16 +376,16 @@ Para quedarse solo con algunas de sus secuencias se usa un **filtro**, un objeto
    >
    > ¿Qué indica el mensaje de error? ¿Por qué es mejor que el error aparezca al compilar que al ejecutar el programa?
 
-   Después, borre todas las líneas que ha copiado (también las del `try`), para que el proyecto vuelva a compilar.
+   Después, borre todo el bloque `try` que ha copiado, para que el proyecto vuelva a compilar.
 
-### 4. Contar con un mapa
+### 4. Contar mediante un mapa
 
 Un `Microarray<S>` guarda una lista de reconocedores de secuencias de tipo `S` (`List<Reconocedor<S>>`), que se colocan en la cuadrícula del chip fila a fila. Al analizar una muestra, cuenta cuántas de sus secuencias reconoce cada uno: es como el `hibridar` de la práctica 2, pero el resultado no es una matriz de `boolean`, sino un **mapa** del nombre de cada reconocedor a su número de secuencias reconocidas.
 
 Además de las listas, usará otras dos colecciones: los **conjuntos** (`Set`), que guardan elementos sin repetir, y los **mapas** (`Map`), que guardan pares clave → valor, sin claves repetidas. En esta práctica, los conjuntos se crean con `HashSet` y los mapas con `HashMap`. Ninguno de los dos guarda sus elementos en un orden concreto: al recorrerlos, aparecen en un orden cualquiera. Un mapa se recorre recorriendo sus claves: `for (String nombre : recuentos.keySet())`.
 
 > [!NOTE]
-> **Un chip es un contenedor genérico, como una lista.** Igual que una `List<Lectura>` es una lista de lecturas, un `Microarray<S>` (se lee «microarray de S») es un contenedor, programado en esta práctica, de reconocedores de secuencias de tipo `S`: un `Microarray<Lectura>` es un microarray de lecturas, y un `Microarray<Proteina>`, uno de proteínas. Lo mismo ocurre con `Muestra<S>`, la «muestra de S» del apartado 3.
+> **Un chip es un contenedor genérico, como una lista.** Igual que una `List<Lectura>` es una lista de lecturas, un `Microarray<S>` (se lee «microarray de S») es un contenedor de reconocedores de secuencias de tipo `S`: un `Microarray<Lectura>` es un microarray de lecturas, y un `Microarray<Proteina>`, uno de proteínas. La diferencia es que una lista es un contenedor que ofrece Java, y el microarray, un contenedor creado en esta práctica. Lo mismo ocurre con `Muestra<S>`, la «muestra de S» del apartado 3.
 >
 > **Un chip analiza muestras de su mismo tipo.** Un `Microarray<Lectura>` analiza muestras `Muestra<Lectura>`, como las de un fichero FASTA, y un `Microarray<Proteina>`, muestras `Muestra<Proteina>`. Ya ha visto que un objeto de una subclase se puede usar donde se espera uno de la superclase: una sonda, que busca en una `Lectura`, busca también en una `LecturaConCalidad`. Pero esto no vale para el tipo entre paréntesis angulares (`<` y `>`): una `Muestra<LecturaConCalidad>` no es una subclase de `Muestra<Lectura>`, aunque `LecturaConCalidad` sea una subclase de `Lectura`, y el compilador no deja analizarla con un `Microarray<Lectura>`. Ahí los tipos tienen que coincidir exactamente. **Para las muestras FASTQ, use la versión «para FASTQ» de cada chip de sondas de `DatosEjemplo`**, que es un `Microarray<LecturaConCalidad>`: `chipDePruebaParaFastq`, `panelDePatogenosParaFastq` o, para sus propias sondas, `chipParaFastq`. En ellos, cada sonda se envuelve en un `ReconocedorFiable`: con fiabilidad mínima 0, puede dar por hecho que reconoce exactamente las mismas lecturas que la sonda.
 
@@ -470,18 +473,23 @@ Por debajo, una fuente da sus datos como una sucesión de bytes, un **flujo de e
 
 ### 7. Guardar el informe del análisis
 
-El resultado de analizar una muestra con un chip es un objeto `Analisis`: el informe del análisis, con la muestra, el chip, la fecha y los recuentos. Para guardar un objeto en un fichero y volver a leerlo más adelante, Java ofrece `XMLEncoder` y `XMLDecoder`, que lo escriben y lo leen en formato XML, un formato de texto que puede abrir con cualquier editor. Los tiene explicados en las transparencias del tema 7.
+El resultado de analizar una muestra con un chip es un objeto `Analisis`: el informe del análisis, con la muestra, el chip, la fecha y los recuentos. Para guardar un objeto en un fichero y volver a leerlo más adelante, Java ofrece `XMLEncoder` y `XMLDecoder`, que lo escriben y lo leen en formato XML, un formato de texto que puede abrir con cualquier editor.
 
-Para ello, la clase del objeto tiene que cumplir unas reglas: tiene que ser **pública**, con un constructor público y accesores (`get…`) públicos. Además, como los atributos de `Analisis` son `final` (no tiene métodos `set…`) y no tiene un constructor sin parámetros, su constructor tiene que llevar la anotación `@ConstructorProperties`, que indica qué accesor da el valor de cada parámetro. Por eso `Analisis` es la única clase pública del proyecto. Por último, `XMLEncoder` tiene que saber guardar el tipo de cada atributo: por eso la fecha se guarda como un texto en formato ISO-8601 (año-mes-día, por ejemplo, `2026-12-04`), y no como un `LocalDate`.
+> [!NOTE]
+> **Particularidades de `Analisis`.** Para que `XMLEncoder` y `XMLDecoder` puedan guardar y leer sus objetos, la clase `Analisis` cumple unos requisitos que no necesita entender en detalle:
+>
+> - Es **pública** (`public`), y también lo son su constructor y sus accesores (`get…`), porque `XMLEncoder` y `XMLDecoder` no están en el paquete de la práctica. Es la única clase pública del proyecto.
+> - Guarda la fecha como un texto (año-mes-día, por ejemplo, `2026-12-04`), y no como un `LocalDate`, porque `XMLEncoder` no sabe guardar un `LocalDate`.
+> - Su constructor lleva la anotación `@ConstructorProperties`. Hace falta para `XMLEncoder`, pero no necesita saber cómo funciona.
 
 `XMLEncoder` guarda los valores que hay que pasar al constructor para volver a crear el objeto, en el orden de sus parámetros. Puede ver un ejemplo en `datos/ejemplo-analisis.xml`: es el fichero que guardará usted en el paso 4.
 
 > [!TIP]
-> Consulte la documentación de [`XMLEncoder`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/beans/XMLEncoder.html): incluye un ejemplo de uso. Su constructor recibe un flujo de salida (`OutputStream`), y su método `writeObject` escribe un objeto en XML.
+> Consulte la documentación de [`XMLEncoder`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/beans/XMLEncoder.html): incluye un ejemplo de uso. Su constructor recibe un flujo de salida (`OutputStream`), y su método `writeObject` escribe un objeto en XML. También tiene explicados `XMLEncoder` y `XMLDecoder` en las transparencias del tema 7.
 
 **Pasos:**
 
-1. Estudie la clase `Analisis`, y en especial la anotación de su constructor y el método `cargar`, que se proporciona hecho: crea un `XMLDecoder` en un `try` con recursos y lee con él el análisis.
+1. Estudie la clase `Analisis`, y en especial el método `cargar`, que se proporciona hecho: crea un `XMLDecoder` en un `try` con recursos y lee con él el análisis.
 2. **Desarrolle `void guardar(String ruta) throws Exception`**, según su documentación:
    - cree un `XMLEncoder` sobre el flujo de salida del fichero, que obtiene con `Files.newOutputStream(Path.of(ruta))`;
    - escriba el análisis con el método `writeObject(this)` del `XMLEncoder`;
