@@ -6,7 +6,8 @@ import module java.base;
  * Una muestra secuenciada: su identificador, su origen (dato de procedencia: de qué fichero,
  * dirección web o entrada se ha leído) y sus secuencias, en una lista.
  * <p>
- * Todas las secuencias de una muestra son del mismo tipo, que se indica entre ángulos:
+ * Todas las secuencias de una muestra son del mismo tipo, que se indica entre paréntesis
+ * angulares ({@code <} y {@code >}):
  * {@code Muestra<LecturaConCalidad>} para las lecturas de un fichero FASTQ,
  * {@code Muestra<Lectura>} para las de un fichero FASTA de nucleótidos y
  * {@code Muestra<Proteina>} para las de un fichero FASTA de proteínas. Dentro de la clase, ese

@@ -83,9 +83,12 @@ descartar las lecturas poco fiables antes de analizarlas (ver
 <a href="Muestra.html#filtrar(es.upm.dit.fprg26.p3.Filtro)"><code>Muestra.filtrar(Filtro)</code></a>).
 <p>
 Como en <a href="Reconocedor.html" title="interface in es.upm.dit.fprg26.p3"><code>Reconocedor</code></a>, el tipo de las secuencias que examina el filtro se indica entre
-ángulos al implementar la interfaz. Por ejemplo, un filtro por la longitud sirve para
-cualquier secuencia (<code>Filtro&lt;Secuencia&gt;</code>), pero uno por los errores esperados solo
-para las lecturas con calidad (<code>Filtro&lt;LecturaConCalidad&gt;</code>).
+paréntesis angulares (<code>&lt;</code> y <code>&gt;</code>) al implementar la interfaz. Un filtro por los
+errores esperados solo sirve para las lecturas con calidad: es un
+<code>Filtro&lt;LecturaConCalidad&gt;</code>. En cambio, un filtro por la longitud sirve para cualquier
+tipo de secuencia: por eso <a href="FiltroLongitudMinima.html" title="class in es.upm.dit.fprg26.p3"><code>FiltroLongitudMinima</code></a> tiene su propio tipo genérico, y se
+crea con el tipo de la muestra que se filtra (por ejemplo,
+<code>new FiltroLongitudMinima&lt;Lectura&gt;(30)</code>).
 </p></div>
 </div>
 </section>

@@ -64,7 +64,8 @@ class PruebaAnalisis {
 
     private static void probarMuestra1() {
         Comprobador.titulo("Muestra 1 (m1.fastq) con el panel de patógenos para FASTQ");
-        try (BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M1)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M1);
             Muestra<LecturaConCalidad> muestra = new LectorFastq().leer("M1", DatosEjemplo.M1, entrada);
             Microarray<LecturaConCalidad> panel = DatosEjemplo.panelDePatogenosParaFastq(0);
             probarAnalisis("sin filtrar (40 lecturas)", panel.analizar(muestra), 40,
@@ -84,7 +85,8 @@ class PruebaAnalisis {
 
     private static void probarMuestra2() {
         Comprobador.titulo("Muestra 2 (m2.fna, sin calidades)");
-        try (BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M2)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M2);
             Muestra<Lectura> muestra = new LectorFasta().leerLecturas("M2", DatosEjemplo.M2, entrada);
             probarAnalisis("con el panel de patógenos (24 lecturas)", DatosEjemplo.panelDePatogenos().analizar(muestra), 24,
                     List.of(0, 0, 4, 2, 0, 0, 3, 0, 0, 0, 8, 0));
@@ -99,7 +101,8 @@ class PruebaAnalisis {
 
     private static void probarProteinas() {
         Comprobador.titulo("Proteínas (proteinas.faa) con el panel de motivos");
-        try (BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.PROTEINAS)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.PROTEINAS);
             Muestra<Proteina> muestra = new LectorFasta().leerProteinas("P", DatosEjemplo.PROTEINAS, entrada);
             probarAnalisis("8 proteínas", DatosEjemplo.panelDeMotivos().analizar(muestra), 8,
                     List.of(1, 4, 6, 4, 1, 1, 1, 1));
@@ -126,6 +129,10 @@ class PruebaAnalisis {
      */
     private static void pruebasPropias() {
         Comprobador.titulo("Pruebas propias");
-        // TODO: añada aquí sus propios casos de prueba
+        // TODO: añada aquí sus propios casos de prueba. Puede usar el método auxiliar de esta
+        // clase (con el panel de patógenos o con el de motivos), dentro de un try (porque crear los
+        // datos puede lanzar excepciones); por ejemplo:
+        // probarAnalisis("una proteína", DatosEjemplo.panelDeMotivos().analizar(new Muestra<Proteina>("P",
+        //         "PruebaAnalisis", List.of(new Proteina("P1", "MRGDKDEL")))), 1, List.of(0, 0, 0, 0, 1, 0, 0, 1));
     }
 }

@@ -365,9 +365,9 @@ sustituye.
 <p>
 El <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/beans/XMLEncoder.html" title="class or interface in java.beans" class="external-link"><code>XMLEncoder</code></a> se crea sobre el flujo de salida del fichero
 (<code>Files.newOutputStream(Path.of(ruta))</code>), y el análisis se escribe con
-<code>writeObject(this)</code>. Hay que cerrarlo al terminar (por ejemplo, creándolo en un
-<code>try</code> con recursos), porque escribe el final del documento al cerrarse; al
-cerrarse, cierra también el flujo de salida del fichero.
+<code>writeObject(this)</code>. Hay que cerrarlo al terminar, creándolo en un <code>try</code> con
+recursos: el <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/beans/XMLEncoder.html" title="class or interface in java.beans" class="external-link"><code>XMLEncoder</code></a> no escribe el documento en el fichero hasta que se cierra,
+y si no se cierra, el fichero queda vacío.
 </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>

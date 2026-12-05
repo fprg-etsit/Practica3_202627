@@ -100,7 +100,7 @@ cuantas más, más se ilumina (es la <em>intensidad</em> del punto).
 </p>
 <p>
 Todos los reconocedores de un chip buscan en el mismo tipo de secuencia, que se indica entre
-ángulos: <code>Microarray&lt;Lectura&gt;</code> es un chip de sondas de ADN, y
+paréntesis angulares (<code>&lt;</code> y <code>&gt;</code>): <code>Microarray&lt;Lectura&gt;</code> es un chip de sondas de ADN, y
 <code>Microarray&lt;Proteina&gt;</code>, un panel de motivos de proteínas. Dentro de la clase, ese tipo
 se llama <code>S</code>: los reconocedores son de tipo <code>Reconocedor&lt;S&gt;</code>. El código de la
 clase no sabe si son sondas o motivos: solo usa los métodos de <a href="Reconocedor.html" title="interface in es.upm.dit.fprg26.p3"><code>Reconocedor</code></a>.
@@ -347,8 +347,8 @@ reconoce ninguna).
 <p>
 <a href="Reconocedor.html#reconoce(S)"><code>Reconocedor.reconoce(Secuencia)</code></a> puede lanzar una excepción. Como en la práctica
 2, este método la captura: si no se puede saber si un reconocedor reconoce una secuencia,
-no se cuenta, y se escribe en la salida de errores (<code>System.err.println</code>) un mensaje
-con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo:
+no se cuenta, y se escribe en la consola (<code>IO.println</code>) un mensaje con el nombre del
+reconocedor y el motivo (el mensaje de la excepción), por ejemplo:
 <code>No se sabe si VirusA reconoce una secuencia: …</code>.
 </p></div>
 <dl class="notes">

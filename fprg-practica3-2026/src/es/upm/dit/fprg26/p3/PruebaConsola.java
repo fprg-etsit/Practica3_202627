@@ -20,7 +20,6 @@ class PruebaConsola {
         IO.println("Escriba o pegue registros FASTQ (por ejemplo, los de datos/consola.fastq),");
         IO.println("y termine con una línea vacía:");
         LectorFastq lector = new LectorFastq();
-        // La consola no se cierra: por eso no se usa un try con recursos
         Muestra<LecturaConCalidad> muestra = lector.leer("Consola", "consola", Fuentes.abrirConsola());
         IO.println();
         if (muestra == null) {

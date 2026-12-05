@@ -95,11 +95,6 @@ Una fuente da sus datos como una sucesión de bytes, un <em>flujo de entrada</em
 una codificación (en esta práctica, UTF-8): lo hace un <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/InputStreamReader.html" title="class or interface in java.io" class="external-link"><code>InputStreamReader</code></a>. Y para leer
 el texto línea a línea, se envuelve en un <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html" title="class or interface in java.io" class="external-link"><code>BufferedReader</code></a>:
 <code>new BufferedReader(new InputStreamReader(flujo, StandardCharsets.UTF_8))</code>.
-</p>
-<p>
-Quien abre un lector tiene que cerrarlo cuando termine de usarlo (al cerrarlo se cierra
-también la fuente), por ejemplo, con un <code>try</code> con recursos. La excepción es la consola:
-no hay que cerrarla, porque después no se podría volver a leer de ella.
 </p></div>
 </div>
 </section>
@@ -259,8 +254,8 @@ Pasos (los dos primeros se proporcionan hechos):
 <div class="block">Devuelve el lector de la consola, para leer lo que se escriba (o se pegue) en ella. Es un
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html" title="class or interface in java.io" class="external-link"><code>BufferedReader</code></a> sobre el flujo de entrada de la consola, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#in" title="class or interface in java.lang" class="external-link"><code>System.in</code></a>.
 <p>
-No hay que cerrarlo: si se cerrara, ya no se podría volver a leer de la consola. Por eso
-devuelve siempre el mismo lector.
+Devuelve siempre el mismo lector: si hubiera varios sobre <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#in" title="class or interface in java.lang" class="external-link"><code>System.in</code></a>, cada uno se
+quedaría con parte de lo que se escribe.
 </p></div>
 <dl class="notes">
 <dt>Returns:</dt>

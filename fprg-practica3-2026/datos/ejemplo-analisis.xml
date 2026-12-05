@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="25.0.5" class="java.beans.XMLDecoder">
+ <object class="es.upm.dit.fprg26.p3.Analisis">
+  <string>Prueba</string>
+  <string>DatosEjemplo</string>
+  <string>Chip de prueba</string>
+  <string>2026-12-05</string>
+  <int>3</int>
+  <object class="java.util.HashMap">
+   <void method="put">
+    <string>Con N</string>
+    <int>2</int>
+   </void>
+   <void method="put">
+    <string>Con Y y R</string>
+    <int>2</int>
+   </void>
+   <void method="put">
+    <string>Exacta</string>
+    <int>1</int>
+   </void>
+  </object>
+ </object>
+</java>

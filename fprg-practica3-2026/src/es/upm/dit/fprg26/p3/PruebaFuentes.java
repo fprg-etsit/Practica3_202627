@@ -26,12 +26,14 @@ class PruebaFuentes {
 
     private static void probarAbrirFichero() {
         Comprobador.titulo("abrirFichero");
-        try (BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M1)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M1);
             Comprobador.comprobar(DatosEjemplo.M1 + ": primera línea", "@m1_01", primeraLinea(entrada));
         } catch (Exception e) {
             Comprobador.fallo(DatosEjemplo.M1 + ": no debería lanzar excepción: " + e);
         }
-        try (BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M1)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirFichero(DatosEjemplo.M1);
             Muestra<LecturaConCalidad> muestra = new LectorFastq().leer("M1", DatosEjemplo.M1, entrada);
             Comprobador.comprobar(DatosEjemplo.M1 + ": lecturas leídas con LectorFastq", 40,
                     muestra == null ? null : muestra.getNumeroSecuencias());
@@ -45,12 +47,14 @@ class PruebaFuentes {
     private static void probarAbrirUrl() {
         Comprobador.titulo("abrirUrl (necesita conexión a Internet)");
         String direccion = DatosEjemplo.URL_EJEMPLO;
-        try (BufferedReader entrada = Fuentes.abrirUrl(direccion)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirUrl(direccion);
             Comprobador.comprobar(direccion + ": primera línea", "@m1_01", primeraLinea(entrada));
         } catch (Exception e) {
             Comprobador.fallo(direccion + ": no debería lanzar excepción (¿tiene conexión a Internet?): " + e);
         }
-        try (BufferedReader entrada = Fuentes.abrirUrl(direccion)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirUrl(direccion);
             Muestra<LecturaConCalidad> muestra = new LectorFastq().leer("M1", direccion, entrada);
             Comprobador.comprobar(direccion + ": lecturas leídas con LectorFastq", 40,
                     muestra == null ? null : muestra.getNumeroSecuencias());
@@ -71,20 +75,14 @@ class PruebaFuentes {
         return entrada.readLine();
     }
 
-    /** Cierra un lector, si no es null. */
-    private static void cerrar(BufferedReader entrada) throws Exception {
-        if (entrada != null) {
-            entrada.close();
-        }
-    }
-
     /**
      * Comprueba que abrirFichero lanza una excepción al abrir un fichero o al leer de él (con
      * una carpeta, según el sistema operativo, la excepción se lanza al abrirla o al leer).
      */
     private static void probarAbrirFicheroNoValido(String ruta, String nota) {
         String descripcion = "abrirFichero(\"" + ruta + "\")" + nota;
-        try (BufferedReader entrada = Fuentes.abrirFichero(ruta)) {
+        try {
+            BufferedReader entrada = Fuentes.abrirFichero(ruta);
             if (entrada != null) {
                 entrada.read();
             }
@@ -99,7 +97,7 @@ class PruebaFuentes {
     private static void probarAbrirUrlNoValida(String direccion, String nota) {
         String descripcion = "abrirUrl(\"" + direccion + "\")" + nota;
         try {
-            cerrar(Fuentes.abrirUrl(direccion));
+            Fuentes.abrirUrl(direccion);
             Comprobador.fallo(descripcion + " debería lanzar una excepción");
         } catch (RuntimeException e) {
             Comprobador.fallo(descripcion + " lanza una excepción inesperada, " + e);

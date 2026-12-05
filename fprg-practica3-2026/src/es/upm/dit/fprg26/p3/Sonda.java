@@ -185,7 +185,7 @@ class Sonda implements Reconocedor<Lectura> {
      * @return true si el patrón encaja con la lectura a partir de esa posición, en sentido
      *         directo o inverso; false en otro caso
      * @throws Exception si el patrón no cabe en la lectura a partir de esa posición (porque
-     *                   `inicio` es negativa o porque el patrón se saldría por el final)
+     *                   {@code inicio} es negativo o porque el patrón se saldría por el final)
      */
     boolean encajaEn(Lectura lectura, int inicio) throws Exception {
         if (inicio < 0 || inicio + patron.length() > lectura.getLongitud()) {

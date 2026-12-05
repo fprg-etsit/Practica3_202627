@@ -35,8 +35,7 @@ import module java.base;
  * lectura se obtienen con {@link #getAvisos()}.
  * </p>
  * <p>
- * Los métodos de lectura no cierran el lector: debe hacerlo quien lo abrió. Puede usar esta
- * clase como modelo para {@link LectorFastq}.
+ * Puede usar esta clase como modelo para {@link LectorFastq}.
  * </p>
  */
 class LectorFasta {
@@ -59,7 +58,7 @@ class LectorFasta {
      *
      * @param id identificador de la muestra
      * @param origen origen de la muestra (por ejemplo, la ruta del fichero)
-     * @param entrada lector del texto (puede asumir que nunca es null); no se cierra
+     * @param entrada lector del texto (puede asumir que nunca es null)
      * @return muestra con las lecturas válidas
      * @throws Exception si no se puede leer el texto o no tiene formato FASTA, o si el
      *                   identificador o el origen no son válidos
@@ -84,7 +83,7 @@ class LectorFasta {
      *
      * @param id identificador de la muestra
      * @param origen origen de la muestra (por ejemplo, la ruta del fichero)
-     * @param entrada lector del texto (puede asumir que nunca es null); no se cierra
+     * @param entrada lector del texto (puede asumir que nunca es null)
      * @return muestra con las proteínas válidas
      * @throws Exception si no se puede leer el texto o no tiene formato FASTA, o si el
      *                   identificador o el origen no son válidos
@@ -109,7 +108,7 @@ class LectorFasta {
      * registro es el nombre de la sonda, y la secuencia, su patrón (que puede tener los
      * comodines N, R e Y).
      *
-     * @param entrada lector del texto (puede asumir que nunca es null); no se cierra
+     * @param entrada lector del texto (puede asumir que nunca es null)
      * @return lista con las sondas válidas, en el orden del texto
      * @throws Exception si no se puede leer el texto o no tiene formato FASTA
      */
@@ -139,8 +138,8 @@ class LectorFasta {
         avisos.clear();
         String id = null;
         String secuencia = "";
-        String linea = entrada.readLine();
-        while (linea != null) {
+        String linea;
+        while ((linea = entrada.readLine()) != null) {
             if (linea.startsWith(">")) {
                 guardarRegistro(identificadores, secuencias, id, secuencia);
                 id = identificador(linea);
@@ -151,7 +150,6 @@ class LectorFasta {
             } else {
                 secuencia += linea.strip();
             }
-            linea = entrada.readLine();
         }
         guardarRegistro(identificadores, secuencias, id, secuencia);
     }

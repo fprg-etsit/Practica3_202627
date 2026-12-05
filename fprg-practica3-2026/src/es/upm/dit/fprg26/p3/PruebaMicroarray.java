@@ -109,6 +109,9 @@ class PruebaMicroarray {
      */
     private static void pruebasPropias() {
         Comprobador.titulo("Pruebas propias");
-        // TODO: añada aquí sus propios casos de prueba. Puede usar el método auxiliar probarContar
+        // TODO: añada aquí sus propios casos de prueba. Puede usar el método auxiliar de esta
+        // clase, dentro de un try (porque crear los datos puede lanzar excepciones); por ejemplo:
+        // probarContar("una lectura", DatosEjemplo.chipDePrueba(), new Muestra<Lectura>("Una", "PruebaMicroarray",
+        //         List.of(new Lectura("L1", "GATTACA"))), List.of("Exacta", "Con N", "Con Y y R"), List.of(1, 1, 1));
     }
 }

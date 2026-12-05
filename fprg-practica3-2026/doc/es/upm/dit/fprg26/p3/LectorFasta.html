@@ -120,8 +120,7 @@ la forma "Se descarta el registro ", el identificador, ": " y el motivo; los de 
 lectura se obtienen con <a href="#getAvisos()"><code>getAvisos()</code></a>.
 </p>
 <p>
-Los métodos de lectura no cierran el lector: debe hacerlo quien lo abrió. Puede usar esta
-clase como modelo para <a href="LectorFastq.html" title="class in es.upm.dit.fprg26.p3"><code>LectorFastq</code></a>.
+Puede usar esta clase como modelo para <a href="LectorFastq.html" title="class in es.upm.dit.fprg26.p3"><code>LectorFastq</code></a>.
 </p></div>
 </div>
 </section>
@@ -238,7 +237,7 @@ con el motivo.</div>
 <dt>Parameters:</dt>
 <dd><code>id</code> - identificador de la muestra</dd>
 <dd><code>origen</code> - origen de la muestra (por ejemplo, la ruta del fichero)</dd>
-<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null); no se cierra</dd>
+<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null)</dd>
 <dt>Returns:</dt>
 <dd>muestra con las lecturas válidas</dd>
 <dt>Throws:</dt>
@@ -261,7 +260,7 @@ con el motivo.</div>
 <dt>Parameters:</dt>
 <dd><code>id</code> - identificador de la muestra</dd>
 <dd><code>origen</code> - origen de la muestra (por ejemplo, la ruta del fichero)</dd>
-<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null); no se cierra</dd>
+<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null)</dd>
 <dt>Returns:</dt>
 <dd>muestra con las proteínas válidas</dd>
 <dt>Throws:</dt>
@@ -282,7 +281,7 @@ registro es el nombre de la sonda, y la secuencia, su patrón (que puede tener l
 comodines N, R e Y).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null); no se cierra</dd>
+<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null)</dd>
 <dt>Returns:</dt>
 <dd>lista con las sondas válidas, en el orden del texto</dd>
 <dt>Throws:</dt>

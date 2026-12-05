@@ -49,9 +49,6 @@ import module java.base;
  * el identificador de la lectura, ": " y el motivo. Los mensajes de las excepciones incluyen la
  * cabecera del registro, para que quien escribió el fichero pueda encontrarlo.
  * </p>
- * <p>
- * El método de lectura no cierra el lector: debe hacerlo quien lo abrió.
- * </p>
  */
 class LectorFastq {
 
@@ -87,7 +84,7 @@ class LectorFastq {
      *
      * @param id identificador de la muestra
      * @param origen origen de la muestra (por ejemplo, la ruta del fichero)
-     * @param entrada lector del texto (puede asumir que nunca es null); no se cierra
+     * @param entrada lector del texto (puede asumir que nunca es null)
      * @return muestra con las lecturas válidas, en el orden del texto
      * @throws Exception si no se puede leer el texto o algún registro no tiene la estructura de
      *                   un registro FASTQ, o si el identificador o el origen de la muestra no son

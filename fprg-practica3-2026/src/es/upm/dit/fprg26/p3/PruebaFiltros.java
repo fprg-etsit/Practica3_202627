@@ -27,9 +27,9 @@ class PruebaFiltros {
             // 0,1 + 0,01 + 0,01 + 0,0001 = 0,1201 errores esperados
             Comprobador.comprobar("acepta una lectura con 0,1201 errores esperados", true,
                     filtro.acepta(new LecturaConCalidad("L1", "GATT", "+55I")));
-            // 10 · 0,1 = 1 error esperado: justo el máximo
-            Comprobador.comprobar("acepta una lectura con 1 error esperado", true,
-                    filtro.acepta(new LecturaConCalidad("L2", "GATTACAGAT", "++++++++++")));
+            // 9 · 0,1 + 0,01 = 0,91 errores esperados
+            Comprobador.comprobar("acepta una lectura con 0,91 errores esperados", true,
+                    filtro.acepta(new LecturaConCalidad("L2", "GATTACAGAT", "+++++++++5")));
             // 11 · 0,1 = 1,1 errores esperados
             Comprobador.comprobar("descarta una lectura con 1,1 errores esperados", false,
                     filtro.acepta(new LecturaConCalidad("L3", "GATTACAGATT", "+++++++++++")));
@@ -55,7 +55,7 @@ class PruebaFiltros {
         try {
             Muestra<LecturaConCalidad> muestra = new Muestra<LecturaConCalidad>("M", "PruebaFiltros", List.of(
                     new LecturaConCalidad("L1", "GATTACA", "IIIIIII"),
-                    new LecturaConCalidad("L2", "GATTACAGAT", "++++++++++"),
+                    new LecturaConCalidad("L2", "GATTACAGAT", "+++++++++5"),
                     new LecturaConCalidad("L3", "GATTACAGATT", "+++++++++++"),
                     new LecturaConCalidad("L4", "GAT", "!!!"),
                     new LecturaConCalidad("L5", "GATTACAGATTACA", "IIIIIIIIIIIIII")));
@@ -107,6 +107,8 @@ class PruebaFiltros {
      */
     private static void pruebasPropias() {
         Comprobador.titulo("Pruebas propias");
-        // TODO: añada aquí sus propios casos de prueba. Puede usar el método auxiliar probarFiltrar
+        // TODO: añada aquí sus propios casos de prueba. Puede usar el método auxiliar de esta
+        // clase, dentro de un try (porque crear los datos puede lanzar excepciones); por ejemplo:
+        // probarFiltrar("longitud ≥ 8", DatosEjemplo.muestraDePrueba(), new FiltroLongitudMinima<Lectura>(8), List.of("L3"));
     }
 }

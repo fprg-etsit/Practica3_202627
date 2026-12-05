@@ -54,7 +54,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a>
 <ol class="toc-list">
-<li><a href="#el-tipo-de-secuencia-entre-ngulos-heading" tabindex="0">El tipo de secuencia, entre ángulos</a></li>
+<li><a href="#el-tipo-de-secuencia-entre-par-ntesis-angulares-y--heading" tabindex="0">El tipo de secuencia, entre paréntesis angulares (&lt; y &gt;)</a></li>
 </ol>
 </li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
@@ -93,11 +93,12 @@ Un microarray guarda sus reconocedores sin saber de qué clase son: solo sabe qu
 estos métodos. Así, el mismo código de <a href="Microarray.html" title="class in es.upm.dit.fprg26.p3"><code>Microarray</code></a> sirve para un chip de sondas y para
 un panel de motivos.
 </p>
-<h2 id="el-tipo-de-secuencia-entre-ngulos-heading">El tipo de secuencia, entre ángulos</h2>
+<h2 id="el-tipo-de-secuencia-entre-par-ntesis-angulares-y--heading">El tipo de secuencia, entre paréntesis angulares (<code>&lt;</code> y <code>&gt;</code>)</h2>
 <p>
 Cada reconocedor busca en un tipo de secuencia: una sonda, en lecturas; un motivo, en
-proteínas. Ese tipo se indica entre ángulos al implementar la interfaz, igual que se indica
-con qué se compara un objeto al implementar <code>Comparable&lt;T&gt;</code>:
+proteínas. Ese tipo se indica entre paréntesis angulares (<code>&lt;</code> y <code>&gt;</code>) al
+implementar la interfaz, igual que se indica con qué se compara un objeto al implementar
+<code>Comparable&lt;T&gt;</code>:
 </p>
 <pre>
 class Sonda implements Reconocedor&lt;Lectura&gt; { ... }

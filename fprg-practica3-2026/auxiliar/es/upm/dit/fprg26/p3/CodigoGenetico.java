@@ -183,7 +183,7 @@ class CodigoGenetico {
      * <p>
      * La muestra puede ser de lecturas sin calidad ({@code Muestra<Lectura>}) o con calidad
      * ({@code Muestra<LecturaConCalidad>}): es un método genérico, con su propio tipo entre
-     * ángulos, {@code L}, que es el de las lecturas de la muestra.
+     * paréntesis angulares ({@code <} y {@code >}), {@code L}, que es el de las lecturas de la muestra.
      * </p>
      *
      * @param <L> tipo de las lecturas de la muestra

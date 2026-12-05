@@ -10,11 +10,12 @@ import module java.base;
  * estos métodos. Así, el mismo código de {@link Microarray} sirve para un chip de sondas y para
  * un panel de motivos.
  * </p>
- * <h2>El tipo de secuencia, entre ángulos</h2>
+ * <h2>El tipo de secuencia, entre paréntesis angulares ({@code <} y {@code >})</h2>
  * <p>
  * Cada reconocedor busca en un tipo de secuencia: una sonda, en lecturas; un motivo, en
- * proteínas. Ese tipo se indica entre ángulos al implementar la interfaz, igual que se indica
- * con qué se compara un objeto al implementar {@code Comparable<T>}:
+ * proteínas. Ese tipo se indica entre paréntesis angulares ({@code <} y {@code >}) al
+ * implementar la interfaz, igual que se indica con qué se compara un objeto al implementar
+ * {@code Comparable<T>}:
  * </p>
  * <pre>
  * class Sonda implements Reconocedor&lt;Lectura&gt; { ... }

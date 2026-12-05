@@ -183,9 +183,9 @@ public class Analisis {
      * <p>
      * El {@link XMLEncoder} se crea sobre el flujo de salida del fichero
      * ({@code Files.newOutputStream(Path.of(ruta))}), y el análisis se escribe con
-     * {@code writeObject(this)}. Hay que cerrarlo al terminar (por ejemplo, creándolo en un
-     * {@code try} con recursos), porque escribe el final del documento al cerrarse; al
-     * cerrarse, cierra también el flujo de salida del fichero.
+     * {@code writeObject(this)}. Hay que cerrarlo al terminar, creándolo en un {@code try} con
+     * recursos: el {@link XMLEncoder} no escribe el documento en el fichero hasta que se cierra,
+     * y si no se cierra, el fichero queda vacío.
      * </p>
      *
      * @param ruta ruta del fichero
@@ -208,24 +208,11 @@ public class Analisis {
      */
     static Analisis cargar(String ruta) throws Exception {
         if (Files.size(Path.of(ruta)) == 0) {
-            throw new Exception("El fichero " + ruta + " está vacío");
+            throw new Exception("El fichero " + ruta + " está vacío (¿se cerró el XMLEncoder al guardarlo?)");
         }
-        List<Exception> errores = new ArrayList<Exception>();
-        Object leido;
-        try (XMLDecoder decodificador = new XMLDecoder(Files.newInputStream(Path.of(ruta)), null, errores::add)) {
-            leido = decodificador.readObject();
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw new Exception("El fichero " + ruta + " no contiene ningún objeto (¿se guardó sin que"
-                    + " la clase Analisis fuera pública? Al guardarlo, XMLEncoder escribe en la consola el"
-                    + " motivo)");
+        try (XMLDecoder decodificador = new XMLDecoder(Files.newInputStream(Path.of(ruta)))) {
+            return (Analisis) decodificador.readObject();
         }
-        if (!errores.isEmpty()) {
-            throw new Exception("No se puede leer el análisis del fichero " + ruta + ": " + errores.get(0));
-        }
-        if (!(leido instanceof Analisis analisis)) {
-            throw new Exception("El fichero " + ruta + " no contiene un análisis");
-        }
-        return analisis;
     }
 
     /**

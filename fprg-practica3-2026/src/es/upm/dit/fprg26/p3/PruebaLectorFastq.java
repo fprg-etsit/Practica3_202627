@@ -79,7 +79,8 @@ class PruebaLectorFastq {
 
     private static void probarFicheros() {
         Comprobador.titulo("Ficheros de la carpeta datos");
-        try (BufferedReader entrada = Files.newBufferedReader(Path.of(DatosEjemplo.M1))) {
+        try {
+            BufferedReader entrada = Files.newBufferedReader(Path.of(DatosEjemplo.M1));
             Muestra<LecturaConCalidad> muestra = new LectorFastq().leer("M1", DatosEjemplo.M1, entrada);
             if (muestra != null) {
                 Comprobador.comprobar("m1.fastq: número de lecturas", 40, muestra.getNumeroSecuencias());
@@ -91,7 +92,8 @@ class PruebaLectorFastq {
         } catch (Exception e) {
             Comprobador.fallo("m1.fastq: no debería lanzar excepción: " + e);
         }
-        try (BufferedReader entrada = Files.newBufferedReader(Path.of(DatosEjemplo.CARPETA, "con-errores.fastq"))) {
+        try {
+            BufferedReader entrada = Files.newBufferedReader(Path.of(DatosEjemplo.CARPETA, "con-errores.fastq"));
             LectorFastq lector = new LectorFastq();
             Muestra<LecturaConCalidad> muestra = lector.leer("E", "con-errores.fastq", entrada);
             if (muestra != null) {
@@ -104,7 +106,8 @@ class PruebaLectorFastq {
         } catch (Exception e) {
             Comprobador.fallo("con-errores.fastq: no debería lanzar excepción: " + e);
         }
-        try (BufferedReader entrada = Files.newBufferedReader(Path.of(DatosEjemplo.CARPETA, "mal-formado.fastq"))) {
+        try {
+            BufferedReader entrada = Files.newBufferedReader(Path.of(DatosEjemplo.CARPETA, "mal-formado.fastq"));
             new LectorFastq().leer("F", "mal-formado.fastq", entrada);
             Comprobador.fallo("mal-formado.fastq: debería lanzar una excepción");
         } catch (RuntimeException e) {

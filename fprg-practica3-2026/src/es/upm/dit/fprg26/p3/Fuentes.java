@@ -17,11 +17,6 @@ import module java.base;
  * el texto línea a línea, se envuelve en un {@link BufferedReader}:
  * {@code new BufferedReader(new InputStreamReader(flujo, StandardCharsets.UTF_8))}.
  * </p>
- * <p>
- * Quien abre un lector tiene que cerrarlo cuando termine de usarlo (al cerrarlo se cierra
- * también la fuente), por ejemplo, con un {@code try} con recursos. La excepción es la consola:
- * no hay que cerrarla, porque después no se podría volver a leer de ella.
- * </p>
  */
 final class Fuentes {
 
@@ -95,8 +90,8 @@ final class Fuentes {
      * Devuelve el lector de la consola, para leer lo que se escriba (o se pegue) en ella. Es un
      * {@link BufferedReader} sobre el flujo de entrada de la consola, {@link System#in}.
      * <p>
-     * No hay que cerrarlo: si se cerrara, ya no se podría volver a leer de la consola. Por eso
-     * devuelve siempre el mismo lector.
+     * Devuelve siempre el mismo lector: si hubiera varios sobre {@link System#in}, cada uno se
+     * quedaría con parte de lo que se escribe.
      * </p>
      *
      * @return lector de la consola

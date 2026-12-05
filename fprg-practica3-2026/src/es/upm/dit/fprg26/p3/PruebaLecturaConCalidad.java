@@ -40,7 +40,7 @@ class PruebaLecturaConCalidad {
             Comprobador.fallo("new LecturaConCalidad(\"L1\", \"GATTACA\", \"IIIII#I\") no debería lanzar excepción: " + e);
         }
         probarLecturaNoValida("L1", "GATTACA", "IIII", " (menos calidades que bases)");
-        probarLecturaNoValida("L1", "GATTACA", "IIII III", " (un espacio no es una calidad)");
+        probarLecturaNoValida("L1", "GATTACA", "III III", " (un espacio no es una calidad)");
         probarLecturaNoValida("L1", "GAUUACA", "IIIIIII", " (una U no es una base de ADN)");
         probarLecturaNoValida("L1", "GATTACA", null, "");
     }

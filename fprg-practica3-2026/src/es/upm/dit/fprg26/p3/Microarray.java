@@ -11,7 +11,7 @@ import module java.base;
  * </p>
  * <p>
  * Todos los reconocedores de un chip buscan en el mismo tipo de secuencia, que se indica entre
- * ángulos: {@code Microarray<Lectura>} es un chip de sondas de ADN, y
+ * paréntesis angulares ({@code <} y {@code >}): {@code Microarray<Lectura>} es un chip de sondas de ADN, y
  * {@code Microarray<Proteina>}, un panel de motivos de proteínas. Dentro de la clase, ese tipo
  * se llama {@code S}: los reconocedores son de tipo {@code Reconocedor<S>}. El código de la
  * clase no sabe si son sondas o motivos: solo usa los métodos de {@link Reconocedor}.
@@ -152,8 +152,8 @@ class Microarray<S extends Secuencia> {
      * <p>
      * {@link Reconocedor#reconoce(Secuencia)} puede lanzar una excepción. Como en la práctica
      * 2, este método la captura: si no se puede saber si un reconocedor reconoce una secuencia,
-     * no se cuenta, y se escribe en la salida de errores ({@code System.err.println}) un mensaje
-     * con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo:
+     * no se cuenta, y se escribe en la consola ({@code IO.println}) un mensaje con el nombre del
+     * reconocedor y el motivo (el mensaje de la excepción), por ejemplo:
      * {@code No se sabe si VirusA reconoce una secuencia: …}.
      * </p>
      *

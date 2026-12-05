@@ -52,7 +52,7 @@ En esta práctica lo convertiremos en un **laboratorio de análisis más general
 - Leerá las muestras de **ficheros con los formatos habituales en bioinformática** (FASTQ, FASTA y PROSITE), tanto si están en el disco como en una **dirección web** o si se escriben en la **consola**.
 - **Guardará el resultado** de cada análisis en un fichero XML, para poder consultarlo más adelante.
 
-La clave para que un mismo microarray funcione con todos estos tipos de datos son las **interfaces** y los **tipos genéricos** (escritos con paréntesis angulares, `< >`), que irá conociendo en los primeros apartados.
+La clave para que un mismo microarray funcione con todos estos tipos de datos son las **interfaces** y los **tipos genéricos**, que se escriben entre paréntesis angulares (`<` y `>`). Irá conociendo unas y otros en los primeros apartados.
 
 ### Organización del proyecto
 
@@ -63,12 +63,12 @@ El código está en el paquete `es.upm.dit.fprg26.p3`.
 | `Secuencia` y `Reconocedor` (apartado 1), `Filtro` (apartado 3) | Las interfaces de la práctica | Estudiarlas: son las que implementan las demás clases |
 | `Lectura` y `Proteina` (apartado 1), `FiltroLongitudMinima` (apartado 3), `LectorFasta` (apartado 5) | Clases ya programadas que implementan las interfaces o leen ficheros | Estudiarlas: son el modelo de las que completará usted |
 | `Sonda` (apartado 1) | La sonda de la práctica 2 | Adaptarla para que implemente `Reconocedor<Lectura>` |
-| `LecturaConCalidad` (apartado 2), `FiltroErroresEsperados` y `Muestra` (apartado 3), `Microarray` (apartado 4), `LectorFastq` (apartado 5), `Fuentes` (apartado 6), `Analisis` (apartados 4 y 7) | Las clases que completará usted | Completar los métodos que se indican en cada apartado |
+| `LecturaConCalidad` (apartado 2), `FiltroErroresEsperados` y `Muestra` (apartado 3), `Microarray` (apartado 4), `LectorFastq` (apartado 5), `Fuentes` (apartado 6), `Analisis` (apartado 7; la habrá estudiado en el 4) | Las clases que completará usted | Completar los métodos que se indican en cada apartado |
 | `PruebaSonda` (apartado 1), `PruebaLecturaConCalidad` (apartado 2), `PruebaFiltros` (apartado 3), `PruebaMicroarray` (apartado 4), `PruebaLectorFastq` (apartado 5), `PruebaFuentes` (apartado 6), `PruebaAnalisis` (apartado 7) | Pruebas de cada apartado, con una muestra de casos | Ejecutarlas y añadir sus propios casos de prueba |
 | `PruebaConsola` (apartado 6) | Programa que lee una muestra FASTQ de la consola y la analiza | Ejecutarlo |
 | `PruebaInteractiva` (apartado 8) | Programa que abre la ventana del laboratorio | Ejecutarlo |
 | Carpeta `auxiliar` (en el mismo paquete; `Motivo`, en el apartado 4) | Motivos de PROSITE (`Motivo`, `LectorProsite`), traducción de ADN a proteínas (`CodigoGenetico`), `ReconocedorFiable`, chips y muestras de ejemplo (`DatosEjemplo`), comprobaciones de las pruebas (`Comprobador`) y ventana gráfica | Usarlo en todos los apartados (**no es necesario entender su código, ni mucho menos modificarlo**) |
-| Carpeta `datos` (apartados 4 a 8) | Ficheros de ejemplo: chips (`sondas.fna`, `motivos.dat`) y muestras (`m1.fastq`, `m2.fna`, `proteinas.faa`, `consola.fastq`, y dos ficheros con errores) | Abrirlos con Eclipse para ver su formato |
+| Carpeta `datos` (apartados 4 a 8) | Ficheros de ejemplo: chips (`sondas.fna`, `motivos.dat`), muestras (`m1.fastq`, `m2.fna`, `proteinas.faa`, `consola.fastq`, y dos ficheros con errores) y un análisis guardado (`ejemplo-analisis.xml`) | Abrirlos con Eclipse (con doble clic, o con el botón derecho ➤ _Open With ➤ Text Editor_) para ver su formato |
 | Carpeta `doc` (todos los apartados) | Documentación de todo el proyecto, en HTML (generada con Javadoc) | Consultarla con el navegador |
 
 > [!WARNING]
@@ -155,6 +155,8 @@ class Muestra~S~ {
 -origen: String
 -secuencias: List~S~
 getSecuencias() List~S~
+getNumeroSecuencias() int
+getSecuencia(int) S
 ……………A completar……………()
 filtrar(Filtro~S~) Muestra~S~
 }
@@ -227,7 +229,7 @@ Los temas del curso dedicados a las interfaces, las colecciones y la entrada y s
 
 En Eclipse debe seguir los siguientes pasos:
 
-- Descargue de GitHub pulsando sobre el botón _Code ⇾ Download ZIP_ el fichero zip que encontrará en la entrada _Práctica 3 - Main_.
+- Descargue el proyecto de la página de GitHub de la práctica (la de este enunciado): pulse el botón _Code ➤ Download ZIP_.
 - Importe el proyecto con _File ➤ Import ➤ General ➤ Existing Projects into Workspace_ e indique la localización del fichero zip descargado usando la opción _Select archive file_.
 
 > [!NOTE]
@@ -253,7 +255,7 @@ Recuerde que una **interfaz** describe _qué sabe hacer_ un objeto, sin decir _c
 **Pasos:**
 
 1. Estudie la interfaz `Secuencia`: una secuencia de símbolos con un identificador. Estudie también las dos clases que la implementan: `Lectura` (una lectura de ADN, con las bases `A`, `C`, `G`, `T` y `N`) y `Proteina` (una secuencia de aminoácidos). Fíjese en la cabecera de cada clase y en cómo declara los métodos de la interfaz. Los demás métodos, como `getBase` en `Lectura`, no son de la interfaz: solo los tiene esa clase.
-2. Estudie la interfaz `Reconocedor`: un objeto que busca un patrón en una secuencia. Un reconocedor no busca en cualquier secuencia: una sonda busca en lecturas de ADN, y un motivo de proteínas, en proteínas. Por eso la interfaz tiene un **tipo genérico**, como la interfaz `Comparable<T>`: se escribe `Reconocedor<S extends Secuencia>`. Igual que una `List<Integer>` es una lista de enteros, un `Reconocedor<S>` es «un reconocedor de algo», y `S` es ese algo: el tipo de las secuencias en las que busca, que tiene que ser una `Secuencia`. Cada clase que implementa la interfaz indica entre paréntesis angulares su tipo de secuencia:
+2. Estudie la interfaz `Reconocedor`: un objeto que busca un patrón en una secuencia. Un reconocedor no busca en cualquier secuencia: una sonda busca en lecturas de ADN, y un motivo de proteínas, en proteínas. Por eso la interfaz tiene un **tipo genérico**, como la interfaz `Comparable<T>`: se escribe `Reconocedor<S extends Secuencia>`. Igual que una `List<Integer>` es una lista de enteros, un `Reconocedor<S>` es «un reconocedor de algo», y `S` es ese algo: el tipo de las secuencias en las que busca, que tiene que ser una `Secuencia`. Cada clase que implementa la interfaz indica entre paréntesis angulares (`<` y `>`) su tipo de secuencia:
    ```java
    class Sonda implements Reconocedor<Lectura> { ... }      // un reconocedor de lecturas
    class Motivo implements Reconocedor<Proteina> { ... }    // un reconocedor de proteínas
@@ -276,6 +278,10 @@ Recuerde que una **interfaz** describe _qué sabe hacer_ un objeto, sin decir _c
    Eclipse pone delante de cada uno la anotación `@Override`, que indica que el método es de la interfaz (puede dejarla), y les da un cuerpo provisional, con un comentario `TODO` y un `return`, que tendrá que sustituir.
 5. **Desarrolle `public boolean reconoce(Lectura secuencia) throws Exception`** (consulte su especificación en la documentación de la interfaz `Reconocedor`). Fíjese en que la clase `Sonda` ya sabe hacer esto, aunque con otro nombre: reutilice `hibridaCon`.
 6. **Desarrolle `public List<Integer> encontrarTodasEn(Lectura secuencia) throws Exception`**: devuelve una lista (`List<Integer>`) con **todas** las posiciones de la lectura en las que encaja el patrón, de menor a mayor, o una lista vacía si no encaja en ninguna. Por ejemplo, el patrón `TRC` encaja en la lectura `GATACATGCA` en las posiciones 2 y 6 (en sentido directo) y 7 (en sentido inverso): el método devuelve `[2, 6, 7]`. Tome como modelo `encontrarEn`: es igual, pero no devuelve solo la primera posición en que encaja el patrón, sino que añade cada una a una lista (`new ArrayList<Integer>()`) y sigue buscando.
+
+> [!NOTE]
+> Tenga en cuenta que `encontrarEn` recibe la lectura en el parámetro `lectura`, y que en `encontrarTodasEn` este parámetro puede tener otro nombre: Eclipse le da el de la interfaz, `secuencia`.
+
 7. **Corrija el resto de errores** que marca Eclipse en `Sonda.java`.
 8. Ejecute `PruebaSonda`. Fíjese en su primera comprobación: guarda una sonda en una variable de tipo `Reconocedor<Lectura>`, y le pide su nombre, su patrón y dónde encaja. Esa línea solo compila si `Sonda` implementa la interfaz. Fíjese también en la última: busca con una sonda en una `LecturaConCalidad`, que verá en el apartado 2.
 
@@ -319,7 +325,7 @@ b) **Enmascarar** las bases de poca calidad: sustituirlas por `N`, que no encaja
 c) Dar por bueno un encaje solo si es **fiable**: si la probabilidad de que todas las bases que encajan se hayan leído bien es suficiente. Lo hace `ReconocedorFiable`.
 
 > [!WARNING]
-> Recuerde que los resultados de tipo `double` tienen errores de redondeo: por ejemplo, `0.1 + 0.2` no da exactamente `0.3`. Por eso las pruebas comparan los números reales con una pequeña tolerancia (lo hace `Comprobador.comprobar`), y no con `==`. Tenga en cuenta lo mismo si compara números reales en su código.
+> Recuerde que los resultados de tipo `double` tienen errores de redondeo: por ejemplo, `0.1 + 0.2` no da exactamente `0.3`. Por eso las pruebas comparan los números reales con una pequeña tolerancia (lo hace `Comprobador.comprobar`), y no con `==`. Téngalo en cuenta si en su código necesita comprobar si dos números reales son iguales.
 
 **Pasos:**
 
@@ -345,14 +351,14 @@ Para quedarse solo con algunas de sus secuencias se usa un **filtro**, un objeto
 
 **Pasos:**
 
-1. Estudie la interfaz `Filtro` y la clase `FiltroLongitudMinima`, que acepta las secuencias que tienen, al menos, una longitud. Sirve para cualquier tipo de secuencia, porque todas tienen longitud: por eso tiene también un tipo genérico, `S`, que es el de la muestra que se filtra y se indica al crearlo: `muestra.filtrar(new FiltroLongitudMinima<LecturaConCalidad>(30))`.
-2. **Complete la clase `FiltroErroresEsperados`**, que acepta las lecturas que tienen, como mucho, un número máximo de errores esperados. Es un `Filtro<LecturaConCalidad>`: solo sirve para lecturas con calidad. Su constructor se proporciona hecho. Desarrolle, según su documentación, el método de la interfaz:
+1. Estudie la interfaz `Filtro` y la clase `FiltroLongitudMinima`, que acepta las secuencias cuya longitud es, al menos, la que se indica al crearlo. Sirve para cualquier tipo de secuencia, porque todas tienen longitud: por eso tiene también un tipo genérico, `S`, que es el de la muestra que se filtra y se indica al crearlo: `muestra.filtrar(new FiltroLongitudMinima<LecturaConCalidad>(30))`.
+2. **Complete la clase `FiltroErroresEsperados`**, que acepta las lecturas cuyo número de errores esperados es, como mucho, el que se indica al crearlo. Es un `Filtro<LecturaConCalidad>`: solo sirve para lecturas con calidad. Su constructor se proporciona hecho. Desarrolle, según su documentación, el método de la interfaz:
    ```java
    public boolean acepta(LecturaConCalidad lectura) throws Exception
    ```
 3. **Desarrolle `Muestra<S> filtrar(Filtro<S> filtro) throws Exception`** en `Muestra`: devuelve una muestra nueva, con el mismo identificador y el mismo origen, que solo contiene, en el mismo orden, las secuencias de la lista `secuencias` que acepta `filtro` (aquellas para las que su método `acepta()` devuelve `true`). Se dan hechas la primera línea, que crea la lista vacía `aceptadas`, y la última, que crea con ella la muestra nueva. Usted solo tiene que añadir a `aceptadas` esas secuencias: recorra con un índice la lista `secuencias` (con `secuencias.size()` y `secuencias.get(i)`), sin modificarla.
 4. Ejecute `PruebaFiltros`.
-5. **Compruebe lo que no compila.** Copie estas líneas al final del método `pruebasPropias` de `PruebaFiltros`. Intentan filtrar por calidad una muestra de lecturas sin calidades (como las de un fichero FASTA). Van dentro de un `try` porque `muestraDePrueba`, el constructor del filtro y `filtrar` pueden lanzar excepciones:
+5. Copie estas líneas al final del método `pruebasPropias` de `PruebaFiltros`. Intentan filtrar por calidad una muestra de lecturas sin calidades (como las de un fichero FASTA). Van dentro de un `try` porque `muestraDePrueba`, el constructor del filtro y `filtrar` pueden lanzar excepciones:
    ```java
    try {
        Muestra<Lectura> sinCalidades = DatosEjemplo.muestraDePrueba();
@@ -361,7 +367,7 @@ Para quedarse solo con algunas de sus secuencias se usa un **filtro**, un objeto
        Comprobador.fallo("No debería lanzar excepción: " + e);
    }
    ```
-   Eclipse marcará un error en la línea de `filtrar`: deje el ratón sobre él y lea su mensaje. No intente corregirlo: el error es justo lo que se quiere observar.
+   **Compruebe lo que no compila**: Eclipse marcará un error en la línea de `filtrar`. Deje el ratón sobre él y lea su mensaje. No intente corregirlo: el error es justo lo que se quiere observar.
 
    > ❓ **Preguntas**
    >
@@ -378,7 +384,7 @@ Además de las listas, usará otras dos colecciones: los **conjuntos** (`Set`), 
 > [!NOTE]
 > **Un chip es un contenedor genérico, como una lista.** Igual que una `List<Lectura>` es una lista de lecturas, un `Microarray<S>` (se lee «microarray de S») es un contenedor, programado en esta práctica, de reconocedores de secuencias de tipo `S`: un `Microarray<Lectura>` es un microarray de lecturas, y un `Microarray<Proteina>`, uno de proteínas. Lo mismo ocurre con `Muestra<S>`, la «muestra de S» del apartado 3.
 >
-> **Un chip analiza muestras de su mismo tipo.** Un `Microarray<Lectura>` analiza muestras `Muestra<Lectura>`, como las de un fichero FASTA, y un `Microarray<Proteina>`, muestras `Muestra<Proteina>`. El compilador no deja analizar una `Muestra<LecturaConCalidad>` con un `Microarray<Lectura>`, aunque una lectura con calidad sea una lectura: los tipos genéricos tienen que coincidir. **Para las muestras FASTQ, use la versión «para FASTQ» de cada chip de sondas de `DatosEjemplo`**, que es un `Microarray<LecturaConCalidad>`: `chipDePruebaParaFastq`, `panelDePatogenosParaFastq` o, para sus propias sondas, `chipParaFastq`. En ellos, cada sonda se envuelve en un `ReconocedorFiable`: con fiabilidad mínima 0, puede dar por hecho que reconoce exactamente las mismas lecturas que la sonda.
+> **Un chip analiza muestras de su mismo tipo.** Un `Microarray<Lectura>` analiza muestras `Muestra<Lectura>`, como las de un fichero FASTA, y un `Microarray<Proteina>`, muestras `Muestra<Proteina>`. Ya ha visto que un objeto de una subclase se puede usar donde se espera uno de la superclase: una sonda, que busca en una `Lectura`, busca también en una `LecturaConCalidad`. Pero esto no vale para el tipo entre paréntesis angulares (`<` y `>`): una `Muestra<LecturaConCalidad>` no es una subclase de `Muestra<Lectura>`, aunque `LecturaConCalidad` sea una subclase de `Lectura`, y el compilador no deja analizarla con un `Microarray<Lectura>`. Ahí los tipos tienen que coincidir exactamente. **Para las muestras FASTQ, use la versión «para FASTQ» de cada chip de sondas de `DatosEjemplo`**, que es un `Microarray<LecturaConCalidad>`: `chipDePruebaParaFastq`, `panelDePatogenosParaFastq` o, para sus propias sondas, `chipParaFastq`. En ellos, cada sonda se envuelve en un `ReconocedorFiable`: con fiabilidad mínima 0, puede dar por hecho que reconoce exactamente las mismas lecturas que la sonda.
 
 **Pasos:**
 
@@ -386,14 +392,14 @@ Además de las listas, usará otras dos colecciones: los **conjuntos** (`Set`), 
 
    No hace falta que entienda cómo busca el patrón.
 
-   Abra también con Eclipse (con doble clic) el panel de motivos, `datos/motivos.dat`: cada entrada tiene varias líneas, que empiezan con un código de dos letras (`ID` para el nombre, `PA` para el patrón…), y termina con `//`.
+   Abra también con Eclipse el panel de motivos, `datos/motivos.dat` (con doble clic, o con el botón derecho ➤ _Open With ➤ Text Editor_): cada entrada tiene varias líneas, que empiezan con un código de dos letras (`ID` para el nombre, `PA` para el patrón…), y termina con `//`.
 2. Estudie el constructor de `Microarray`. Fíjese en que, para comprobar que no hay dos reconocedores con el mismo nombre, guarda los nombres en un conjunto (`Set<String>`): su método `add` devuelve `false` si el nombre ya estaba.
 3. **Desarrolle `Map<String, Integer> contar(Muestra<S> muestra)`**: devuelve un mapa (un `HashMap`) con una entrada por reconocedor, con su nombre y el número de secuencias de la muestra que reconoce.
 
-   Recorra con un índice los reconocedores del chip (`reconocedores.size()` y `reconocedores.get(i)`) y, para cada uno, las secuencias de la muestra (`muestra.getNumeroSecuencias()` y `muestra.getSecuencia(j)`). Fíjese en que así no necesita escribir el tipo `S` en ningún sitio.
+   Recorra con un índice los reconocedores del chip (`reconocedores.size()` y `reconocedores.get(i)`) y, para cada uno, las secuencias de la muestra (`muestra.getNumeroSecuencias()` y `muestra.getSecuencia(j)`). Fíjese en que así no necesita escribir el tipo `S` en ningún sitio. Pase `muestra.getSecuencia(j)` directamente a `reconoce`, sin guardarla antes en una variable: si la guardara en una variable de tipo `Secuencia`, el compilador no le dejaría pasarla a `reconoce`, que solo admite secuencias del tipo del chip.
 
-   Como en la práctica 2, `reconoce` puede lanzar una excepción: si no se puede saber si un reconocedor reconoce una secuencia, no se cuenta. Pero no la oculte: escriba en la salida de errores, con `System.err.println`, un mensaje con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo, `No se sabe si VirusA reconoce una secuencia: …`. Eclipse muestra en rojo, en la consola, lo que se escribe en la salida de errores.
-4. Estudie `analizar`, que se proporciona hecho y guarda el resultado de `contar` en un `Analisis`, y el método `detectados` de `Analisis`, que recorre el mapa para obtener el conjunto de los reconocedores que reconocen, al menos, un número de secuencias. En `Analisis`, no intente entender la anotación `@ConstructorProperties` de su constructor: solo sirve para guardar el análisis en un fichero (apartado 7).
+   Como en la práctica 2, `reconoce` puede lanzar una excepción: si no se puede saber si un reconocedor reconoce una secuencia, no se cuenta. Pero no la oculte: escriba en la consola, con `IO.println`, un mensaje con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo, `No se sabe si VirusA reconoce una secuencia: …`.
+4. Estudie `analizar`, que se proporciona hecho y guarda el resultado de `contar` en un `Analisis`. De la clase `Analisis`, estudie por ahora solo el método `detectados`, que recorre el mapa para obtener el conjunto de los reconocedores que reconocen, al menos, un número de secuencias; el resto de la clase lo verá en el apartado 7.
 5. Ejecute `PruebaMicroarray`. Fíjese en que el mismo método `contar`, que usted ha escrito una sola vez, cuenta con sondas en lecturas, con motivos en proteínas y con reconocedores fiables en lecturas con calidad. El microarray no sabe qué tipo de reconocedores tiene: solo sabe que son reconocedores, y les pide que reconozcan secuencias con `reconoce`; cada clase lo hace a su manera. Esto es el **polimorfismo**: el mismo código funciona con objetos de clases distintas.
 
 ### 5. Leer ficheros FASTQ
@@ -421,27 +427,26 @@ Para que quien escribió el fichero pueda encontrar el error, cada aviso indica 
 
 **Pasos:**
 
-1. Abra con Eclipse los ficheros `m1.fastq`, `sondas.fna` y `m2.fna` de la carpeta `datos`, y compruebe que reconoce su formato.
+1. Abra con Eclipse (con doble clic, o con el botón derecho ➤ _Open With ➤ Text Editor_) los ficheros `m1.fastq`, `sondas.fna` y `m2.fna` de la carpeta `datos`, y compruebe que reconoce su formato.
 2. Estudie estos métodos de `LectorFasta`, que lee un fichero FASTA y es el modelo de su lector:
-   - `leerRegistros`: cómo lee las líneas con `readLine()` hasta que se termina el texto, y cómo lanza una excepción si falla la estructura;
+   - `leerRegistros`: cómo lee las líneas con `readLine()`, en la propia condición del `while`, hasta que se termina el texto, y cómo lanza una excepción si falla la estructura;
    - `guardarRegistro`: cómo añade cada registro a dos listas, una con los identificadores y otra con las secuencias (la secuencia de la posición `i` es la del identificador de la posición `i`), y cómo descarta con un aviso los que tienen el identificador repetido;
    - `leerLecturas`: cómo recorre esas listas con un índice, crea una lectura con cada registro y la guarda en una lista y, si no es válida, la descarta con un aviso.
 3. En `LectorFastq`, **desarrolle `Muestra<LecturaConCalidad> leer(String id, String origen, BufferedReader entrada) throws Exception`**, según su documentación y la de la clase. Se proporcionan hechos los métodos `validarEstructura` e `identificador`. Es el método más largo de la práctica: siga estos pasos.
-   1. Borre los avisos de la lectura anterior (`avisos.clear()`).
+   1. Borre los avisos de la lectura anterior: use el método `clear` de la interfaz `List`.
    2. Cree una lista vacía para las lecturas válidas (`List<LecturaConCalidad>`) y un conjunto vacío para sus identificadores (`Set<String>`).
-   3. Lea los registros, de cuatro en cuatro líneas, con un bucle como el de `leerRegistros` en `LectorFasta`. La primera línea de cada registro es su cabecera, y la lectura termina cuando no hay más líneas (`readLine()` devuelve `null`) o cuando la cabecera es una línea vacía:
+   3. Lea los registros, de cuatro en cuatro líneas, con un bucle como el de `leerRegistros` en `LectorFasta`. La primera línea de cada registro es su cabecera, y la lectura termina cuando no hay más líneas (`readLine()` devuelve `null`) o cuando la cabecera es una línea vacía. Como en `leerRegistros`, la línea se lee en la propia condición del `while`: primero se guarda en `cabecera`, y después se comprueba:
       ```java
-      String cabecera = entrada.readLine();
-      while (cabecera != null && !cabecera.isEmpty()) {
-          // ... leer y tratar el resto del registro ...
-          cabecera = entrada.readLine();
+      String cabecera;
+      while ((cabecera = entrada.readLine()) != null && !cabecera.isEmpty()) {
+          // leer las siguientes líneas y tratar el resto del registro
       }
       ```
       Con cada registro:
       1. Lea sus otras tres líneas: las bases, el separador y las calidades.
       2. Compruebe su estructura con `validarEstructura(cabecera, separador, calidades)`. Si falla, el método lanza una excepción: no la capture, porque ya no se puede seguir leyendo.
-      3. Obtenga el identificador de la lectura con `identificador(cabecera)`.
-      4. Dentro de un `try`, cree la `LecturaConCalidad`. Después, añada su identificador al conjunto: si `add` devuelve `true`, añada la lectura a la lista; si devuelve `false`, el identificador está repetido: anote en `avisos` el aviso `"Se descarta el registro " + idLectura + ": identificador repetido"`. Fíjese en que así un registro no válido no «ocupa» su identificador.
+      3. Obtenga el identificador de la lectura, `idLectura`, con `identificador(cabecera)`.
+      4. Dentro de un `try`, cree la `LecturaConCalidad` y, en el mismo `try`, añada su identificador al conjunto. Si `add` devuelve `false`, el identificador está repetido: anote el aviso `"Se descarta el registro " + idLectura + ": identificador repetido"`; si no, añada la lectura a la lista. Fíjese en que así un registro no válido no «ocupa» su identificador.
       5. Si el constructor de `LecturaConCalidad` lanza una excepción (porque el contenido del registro no es válido), captúrela y anote en `avisos` el aviso `"Se descarta el registro " + idLectura + ": " + e.getMessage()`.
    4. Devuelva una muestra nueva con el identificador, el origen y la lista de lecturas.
 4. Ejecute `PruebaLectorFastq`. Sus primeras pruebas leen textos escritos en el propio programa, con un `BufferedReader` sobre un `StringReader` (un lector que lee de un `String` en memoria, en lugar de un fichero); las últimas leen los ficheros de la carpeta `datos`. Abra `con-errores.fastq` y `mal-formado.fastq`, y compruebe que entiende cada aviso y cada excepción.
@@ -450,7 +455,7 @@ Para que quien escribió el fichero pueda encontrar el error, cada aviso indica 
 
 La clase `Fuentes` obtiene un `BufferedReader` de cada fuente de datos. Una vez obtenido, el resto del programa lo lee igual, venga de donde venga. El de la consola (`abrirConsola`) se proporciona hecho; usted desarrollará los otros dos.
 
-Por debajo, una fuente da sus datos como una sucesión de bytes, un **flujo de entrada** (`InputStream`): es lo que se obtiene de una conexión con una dirección web, y lo que es la consola (`System.in`). Para leer esos bytes como texto, hay que convertirlos en caracteres con una codificación (en esta práctica, UTF-8), y para leer el texto línea a línea, envolverlo en un `BufferedReader`. La documentación de `Fuentes` explica cómo hacerlo; con un fichero, la clase `Files` lo hace por usted.
+Por debajo, una fuente da sus datos como una sucesión de bytes, un **flujo de entrada** (`InputStream`): es lo que se obtiene de una conexión con una dirección web, y lo que es la consola (`System.in`). Para leer esos bytes como texto, hay que convertirlos en caracteres con una codificación (en esta práctica, UTF-8), y para leer el texto línea a línea, envolverlo en un `BufferedReader`. La documentación de `Fuentes` explica cómo hacerlo; con un fichero, la clase `Files` lo hace por usted. Lo tiene explicado también en las transparencias del tema 7.
 
 **Pasos:**
 
@@ -469,55 +474,28 @@ El resultado de analizar una muestra con un chip es un objeto `Analisis`: el inf
 
 Para ello, la clase del objeto tiene que cumplir unas reglas: tiene que ser **pública**, con un constructor público y accesores (`get…`) públicos. Además, como los atributos de `Analisis` son `final` (no tiene métodos `set…`) y no tiene un constructor sin parámetros, su constructor tiene que llevar la anotación `@ConstructorProperties`, que indica qué accesor da el valor de cada parámetro. Por eso `Analisis` es la única clase pública del proyecto. Por último, `XMLEncoder` tiene que saber guardar el tipo de cada atributo: por eso la fecha se guarda como un texto en formato ISO-8601 (año-mes-día, por ejemplo, `2026-12-04`), y no como un `LocalDate`.
 
-Este es, por ejemplo, el fichero XML de un análisis. `XMLEncoder` guarda los valores que hay que pasar al constructor para volver a crear el objeto, en el orden de sus parámetros:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<java version="25.0.5" class="java.beans.XMLDecoder">
- <object class="es.upm.dit.fprg26.p3.Analisis">
-  <string>M1</string>
-  <string>datos/m1.fastq</string>
-  <string>Panel de patógenos</string>
-  <string>2026-12-04</string>
-  <int>34</int>
-  <object class="java.util.HashMap">
-   <void method="put">
-    <string>VirusA</string>
-    <int>6</int>
-   </void>
-   <void method="put">
-    <string>ControlPositivo</string>
-    <int>10</int>
-   </void>
-   <void method="put">
-    <string>VirusB</string>
-    <int>0</int>
-   </void>
-  </object>
- </object>
-</java>
-```
+`XMLEncoder` guarda los valores que hay que pasar al constructor para volver a crear el objeto, en el orden de sus parámetros. Puede ver un ejemplo en `datos/ejemplo-analisis.xml`: es el fichero que guardará usted en el paso 4.
 
 > [!TIP]
 > Consulte la documentación de [`XMLEncoder`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/beans/XMLEncoder.html): incluye un ejemplo de uso. Su constructor recibe un flujo de salida (`OutputStream`), y su método `writeObject` escribe un objeto en XML.
 
 **Pasos:**
 
-1. Estudie la clase `Analisis`, y en especial la anotación de su constructor y el método `cargar`, que se proporciona hecho.
+1. Estudie la clase `Analisis`, y en especial la anotación de su constructor y el método `cargar`, que se proporciona hecho: crea un `XMLDecoder` en un `try` con recursos y lee con él el análisis.
 2. **Desarrolle `void guardar(String ruta) throws Exception`**, según su documentación:
    - cree un `XMLEncoder` sobre el flujo de salida del fichero, que obtiene con `Files.newOutputStream(Path.of(ruta))`;
    - escriba el análisis con el método `writeObject(this)` del `XMLEncoder`;
-   - cierre el `XMLEncoder` al terminar, porque escribe el final del documento al cerrarse: créelo en un `try` con recursos, como hace `cargar` con el `XMLDecoder`.
+   - créelo en un `try` con recursos, como hace `cargar` con el `XMLDecoder`, para que se cierre al terminar: el `XMLEncoder` no escribe el documento en el fichero hasta que se cierra, y si no se cierra, el fichero queda vacío.
 3. Ejecute `PruebaAnalisis`. Las primeras comprobaciones guardan un análisis y lo vuelven a cargar; las siguientes hacen un análisis completo de los ficheros de la carpeta `datos`, que solo serán correctas si lo son todos sus apartados anteriores.
 4. Guarde un análisis en un fichero de la carpeta del proyecto, por ejemplo, con esta línea en `pruebasPropias` de `PruebaAnalisis` (dentro de un `try`, porque puede lanzar excepciones):
    ```java
-   DatosEjemplo.panelDePatogenos().analizar(DatosEjemplo.muestraDePrueba()).guardar("analisis.xml");
+   DatosEjemplo.chipDePrueba().analizar(DatosEjemplo.muestraDePrueba()).guardar("analisis.xml");
    ```
-   Pulse _F5_ sobre el proyecto para que Eclipse vea el fichero, y ábralo.
+   Pulse _F5_ sobre el proyecto para que Eclipse vea el fichero, y ábralo. Compárelo con `datos/ejemplo-analisis.xml`: solo deberían cambiar la fecha y, quizá, la versión de Java de la segunda línea.
 
    > ❓ **Preguntas**
    >
-   > ¿Reconoce los atributos del análisis? ¿En qué orden aparecen?
+   > ¿Reconoce los atributos del análisis? ¿En qué orden aparecen? ¿Por qué los recuentos no siguen (siempre) el orden del chip?
 
 > [!TIP]
 > Si falla alguna de las comprobaciones del análisis completo, localice el error siguiendo las dependencias: primero, las pruebas de cada clase (`PruebaLectorFastq`, `PruebaFiltros`, `PruebaMicroarray`…); después, el sistema completo.
@@ -526,7 +504,7 @@ Este es, por ejemplo, el fichero XML de un análisis. `XMLEncoder` guarda los va
 
 Ejecute `PruebaInteractiva`. Se abrirá la ventana del laboratorio, en la que puede elegir:
 
-- la **muestra**: un fichero, una dirección web o la consola, y su formato. Si elige el formato automático, se deduce de la extensión del fichero: `.fastq` para FASTQ, `.fna` para FASTA de nucleótidos y `.faa` para FASTA de proteínas (como el formato FASTA se usa para los dos, su primer carácter, `>`, no basta para distinguirlos); en la consola, se deduce del primer carácter;
+- la **muestra**: un fichero, una dirección web o la consola, y su formato. Si elige el formato automático, la ventana lo deduce de la extensión (`.fastq`, `.fq`, `.fna` o `.faa`) o del primer carácter (`@` o `>`); si no puede deducirlo, le pedirá que lo elija;
 - las **opciones de calidad**, para las muestras FASTQ: descartar las lecturas con demasiados errores esperados, enmascarar las bases de poca calidad o dar por buenos solo los encajes fiables;
 - el **chip**: el panel de patógenos (las sondas de `datos/sondas.fna`), el de motivos de proteínas (`datos/motivos.dat`), u otro fichero de sondas o de motivos.
 
@@ -538,7 +516,7 @@ Ejecute `PruebaInteractiva`. Se abrirá la ventana del laboratorio, en la que pu
 
    > ❓ **Preguntas**
    >
-   > ¿Qué sondas dejan de reconocer lecturas al descartar las de muchos errores esperados? ¿Y al enmascarar? ¿Y al exigir encajes fiables?
+   > ¿En qué sondas baja el recuento al descartar las lecturas de muchos errores esperados? ¿Y al enmascarar? ¿Y al exigir encajes fiables?
 2. Analice `datos/m2.fna`, una muestra en formato FASTA, con el panel de patógenos. La ventana le indicará que no aplica las opciones de calidad.
 
    > ❓ **Pregunta**
@@ -563,8 +541,7 @@ Ejecute `PruebaInteractiva`. Se abrirá la ventana del laboratorio, en la que pu
 
 ### Exportar el proyecto
 
-- En Eclipse: _File ➤ Export ➤ General ➤ Archive File_, seleccionar el proyecto, elegir destino y formato ZIP, y finalizar para generar el archivo exportado de la práctica.
-- Verificar el ZIP y, si se desea reimportar para comprobar su integridad, emplear _File ➤ Import ➤ General ➤ Existing Projects into Workspace_ con la opción _Select archive file_.
+Para guardar una copia de su proyecto, expórtelo a un fichero ZIP: elija _File ➤ Export ➤ General ➤ Archive File_, marque el proyecto, indique el fichero de destino, deje marcado el formato ZIP y pulse _Finish_.
 
 ## Evaluación
 

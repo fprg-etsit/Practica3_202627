@@ -133,9 +133,6 @@ Como en <a href="LectorFasta.html" title="class in es.upm.dit.fprg26.p3"><code>L
 Los avisos tienen la misma forma que los de <a href="LectorFasta.html" title="class in es.upm.dit.fprg26.p3"><code>LectorFasta</code></a>: "Se descarta el registro ",
 el identificador de la lectura, ": " y el motivo. Los mensajes de las excepciones incluyen la
 cabecera del registro, para que quien escribió el fichero pueda encontrarlo.
-</p>
-<p>
-El método de lectura no cierra el lector: debe hacerlo quien lo abrió.
 </p></div>
 </div>
 </section>
@@ -268,7 +265,7 @@ estaba.
 <dt>Parameters:</dt>
 <dd><code>id</code> - identificador de la muestra</dd>
 <dd><code>origen</code> - origen de la muestra (por ejemplo, la ruta del fichero)</dd>
-<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null); no se cierra</dd>
+<dd><code>entrada</code> - lector del texto (puede asumir que nunca es null)</dd>
 <dt>Returns:</dt>
 <dd>muestra con las lecturas válidas, en el orden del texto</dd>
 <dt>Throws:</dt>
