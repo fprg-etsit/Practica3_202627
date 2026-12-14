@@ -291,8 +291,16 @@ Recuerde que una **interfaz** describe _qué sabe hacer_ un objeto, sin decir _c
 
 ### 2. Calidades de las lecturas
 
-Un secuenciador no está seguro de todas las bases que lee. Por eso, junto con cada base, anota su **calidad Phred**, `q`, que indica la probabilidad `p` de que se haya equivocado al leerla: `p` = 10<sup>−`q`/10</sup>. Las lecturas de un secuenciador se guardan en ficheros **FASTQ** (extensión `.fastq`), con un registro de cuatro líneas por lectura: la cabecera (`@` y el identificador), las bases, un separador (`+`) y las calidades, un carácter por base:
+Un secuenciador no está igual de seguro de todas las bases que lee. Para indicar esa confianza, asigna a cada base una **calidad Phred**, `q`: cuanto mayor es `q`, menor es la probabilidad `p` de que la base sea errónea, según la fórmula `p` = 10<sup>−`q`/10</sup>. En la práctica, cada 10 puntos de calidad la probabilidad de error se divide por 10, y cada 3 puntos se reduce aproximadamente a la mitad.
 
+Las lecturas de un secuenciador se guardan en ficheros **FASTQ** (extensión `.fastq`), con un bloque de cuatro líneas por lectura:
+
+1. La cabecera (`@` seguido del identificador).
+2. La secuencia de bases.
+3. Una línea separadora (`+`).
+4. Las calidades (`q`), escritas con un carácter por cada base.
+
+Por ejemplo:
 ```
 @m1_01
 GATTACAGCTTAGC
@@ -300,17 +308,24 @@ GATTACAGCTTAGC
 IIIIIII5IIII+I
 ```
 
-Cada calidad se escribe con un carácter cuyo código es la calidad más 33 (es la codificación **Phred+33**). Cada 10 puntos de calidad, la probabilidad de error se divide por 10; cada 3 puntos, aproximadamente por 2:
 
-| Carácter | Código | Calidad `q` | Probabilidad de error `p` | Es decir |
+Como la línea de calidades debe tener exactamente **un carácter por cada base**, no podemos escribir números de dos cifras como `40` o `20`. Para guardar cada calidad `q` en un solo carácter se usa la codificación **Phred+33**:
+
+- En informática, cada carácter tiene asociado un número (su código ASCII). Los primeros 33 códigos (del 0 al 32) corresponden a caracteres invisibles o al espacio, así que los caracteres visibles empiezan en el 33 (`!`).
+- Para **escribir** una calidad `q`, se le suma 33 y se pone el carácter con ese código: por ejemplo, `q` = 40 pasa a 40 + 33 = 73, que es la letra `I`.
+- Para **leerla** desde el fichero, se hace la operación inversa: se toma el carácter y se le resta 33 (`q = carácter - 33`).
+
+En el ejemplo anterior, casi todas las bases tienen una `I` (73 − 33 = 40, muy fiables), salvo la octava, con un `5` (53 − 33 = 20), y la penúltima, con un `+` (43 − 33 = 10). En la siguiente tabla puede encontrar algunos caracteres junto con su código ASCII y la calidad a la que corresponderían:
+
+| Carácter | Código ASCII | Calidad `q` | Probabilidad de error `p` | Es decir |
 |:-:|:-:|:-:|:-:|:-:|
 | `!` | 33 | 0 | 1 | la base no es fiable en absoluto |
-| `+` | 43 | 10 | 0,1 | una de cada 10 |
-| `.` | 46 | 13 | ≈ 0,05 | una de cada 20, aproximadamente |
-| `2` | 50 | 17 | ≈ 0,02 | una de cada 50, aproximadamente |
-| `5` | 53 | 20 | 0,01 | una de cada 100 |
-| `?` | 63 | 30 | 0,001 | una de cada 1000 |
-| `I` | 73 | 40 | 0,0001 | una de cada 10 000 |
+| `+` | 43 | 10 | 0,1 | un error de cada 10 bases |
+| `.` | 46 | 13 | ≈ 0,05 | un error de cada 20, aproximadamente |
+| `2` | 50 | 17 | ≈ 0,02 | un error de cada 50, aproximadamente |
+| `5` | 53 | 20 | 0,01 | un error de cada 100 |
+| `?` | 63 | 30 | 0,001 | un error de cada 1000 |
+| `I` | 73 | 40 | 0,0001 | un error de cada 10 000 |
 
 > [!NOTE]
 > En Java, cada carácter (`char`) tiene un código numérico: su número en la tabla Unicode, que para estos caracteres es el mismo que en la tabla ASCII. Por eso un `char` se puede usar como un número entero: en una operación aritmética, Java usa su código. Por ejemplo, el código de `'I'` es 73, así que `'I' - 33` vale 40, la calidad que representa `'I'`. Por la misma razón, los caracteres se pueden comparar con `<` y `>`: así comprueba el constructor de `LecturaConCalidad` que cada carácter de calidad está entre `'!'` y `'~'`.
