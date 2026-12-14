@@ -236,10 +236,11 @@ En Eclipse debe seguir los siguientes pasos:
 > El proyecto está configurado para Java 25 (_JavaSE-25_). Si Eclipse indica que no encuentra ese entorno, añada su JDK 25 en _Window ➤ Preferences ➤ Java ➤ Installed JREs_.
 
 - Las clases de la práctica están en la carpeta _src_, en el paquete `es.upm.dit.fprg26.p3`. El código auxiliar está en la carpeta _auxiliar_, en el mismo paquete: no es necesario que entienda su código, ni mucho menos que lo modifique.
-- Para ejecutar un programa, pulse con el botón derecho sobre el fichero (por ejemplo, `PruebaSonda.java`) y elija _Run As ➤ Java Application_.
 
 > [!IMPORTANT]
 > Al importar el proyecto, Eclipse marcará **varios errores en `Sonda.java`**. Es intencionado: la clase dice que implementa la interfaz `Reconocedor`, pero la versión actual todavía es la de la práctica 2. Resolverá estos errores en el apartado 1, que tiene que hacer antes que los demás.
+
+- Para ejecutar un programa, pulse con el botón derecho sobre el fichero (por ejemplo, `PruebaSonda.java`) y elija _Run As ➤ Java Application_.
 
 ### Explorar el proyecto
 
