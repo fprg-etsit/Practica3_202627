@@ -46,13 +46,13 @@ En esta práctica lo convertiremos en un **laboratorio de análisis más general
   - cadenas de aminoácidos (**proteínas**).
 - Usará **distintos tipos de reconocedores de patrones**:
   - las propias sondas de la práctica 2;
-  - **motivos de proteínas**, con la notación de la base de datos PROSITE;
+  - **motivos de proteínas**: patrones cortos y característicos de aminoácidos (que suelen asociarse a una función biológica concreta), escritos con la notación de la base de datos PROSITE;
   - reconocedores que solo dan por buenos los encajes **fiables**: los que tienen una fiabilidad (calidad) por encima de un mínimo dado.
 - Guardará sus datos en **colecciones** (listas, conjuntos y mapas), que crecen a medida que se necesita, en lugar de en arrays de tamaño fijo.
 - Leerá las muestras de **ficheros con los formatos habituales en bioinformática** (FASTQ, FASTA y PROSITE), tanto si están en el disco como en una **dirección web** o si se escriben en la **consola**.
 - **Guardará el resultado** de cada análisis en un fichero XML, para poder consultarlo más adelante.
 
-La clave para que un mismo microarray funcione con todos estos tipos de datos son las **interfaces** y los **tipos genéricos**, que se escriben entre paréntesis angulares (`<` y `>`). Irá conociendo unas y otros en los primeros apartados.
+Si programásemos esto de la forma habitual, tendríamos que duplicar el microarray para cada combinación de secuencia y reconocedor. Para evitarlo, usaremos **interfaces**: contratos que especifican *qué* sabe hacer un objeto (por ejemplo, comportarse como una secuencia o buscar un patrón) sin importar *cómo* esté implementado por dentro. Combinadas con los **tipos genéricos** —que se escriben entre paréntesis angulares (`<` y `>`) y garantizan que cada microarray trabaje con tipos compatibles—, permitirán que un mismo código sirva para todos estos análisis. Irá conociendo unas y otros en los primeros apartados.
 
 ### Organización del proyecto
 
