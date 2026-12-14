@@ -366,12 +366,12 @@ c) Dar por bueno un encaje solo si es **fiable**: si la probabilidad de que toda
 
 Recuerde que `S` es un tipo genérico: en cada muestra, `S` es un tipo de secuencia concreto (`LecturaConCalidad`, `Proteina`…). Una `Muestra<S>` guarda una lista (`List<S>`) de secuencias de ese tipo: una `Muestra<LecturaConCalidad>` es una muestra leída de un fichero FASTQ, y una `Muestra<Proteina>`, una de proteínas.
 
-Para quedarse solo con algunas de sus secuencias se usa un **filtro**, un objeto que implementa la interfaz `Filtro<S>`, con un único método: `acepta`. Una muestra se filtra con un filtro de su mismo tipo de secuencia: una `Muestra<LecturaConCalidad>`, con un `Filtro<LecturaConCalidad>`.
+Para quedarse solo con algunas de sus secuencias se usa un **filtro**, un objeto que implementa la interfaz `Filtro<S>`, con un único método: `acepta`. Este método recibe una secuencia de tipo `S` y devuelve `true` si debe conservarse (por ejemplo, si supera una calidad mínima). Una muestra se filtra con un filtro de su mismo tipo de secuencia: una `Muestra<LecturaConCalidad>`, con un `Filtro<LecturaConCalidad>`.
 
 **Pasos:**
 
 1. Estudie la interfaz `Filtro` y la clase `FiltroLongitudMinima`, que acepta las secuencias cuya longitud es, al menos, la que se indica al crearlo. Sirve para cualquier tipo de secuencia, porque todas tienen longitud: por eso tiene también un tipo genérico, `S`, que es el de la muestra que se filtra y se indica al crearlo: `muestra.filtrar(new FiltroLongitudMinima<LecturaConCalidad>(30))`.
-2. **Complete la clase `FiltroErroresEsperados`**, que acepta las lecturas cuyo número de errores esperados es, como mucho, el que se indica al crearlo. Es un `Filtro<LecturaConCalidad>`: solo sirve para lecturas con calidad. Su constructor se proporciona hecho. Desarrolle, según su documentación, el método de la interfaz:
+2. **Complete la clase `FiltroErroresEsperados`**, que acepta las lecturas cuyo número de errores esperados es, como mucho, el que se indica al crearlo. Es un `Filtro<LecturaConCalidad>`: solo sirve para lecturas con calidad. Su constructor se proporciona hecho. Desarrolle, según su documentación, el método:
    ```java
    public boolean acepta(LecturaConCalidad lectura) throws Exception
    ```
