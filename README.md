@@ -403,22 +403,35 @@ Además de las listas, usará otras dos colecciones: los **conjuntos** (`Set`), 
 > [!NOTE]
 > **Un chip es un contenedor genérico, como una lista.** Igual que una `List<Lectura>` es una lista de lecturas, un `Microarray<S>` (se lee «microarray de S») es un contenedor de reconocedores de secuencias de tipo `S`: un `Microarray<Lectura>` es un microarray de lecturas, y un `Microarray<Proteina>`, uno de proteínas. La diferencia es que una lista es un contenedor que ofrece Java, y el microarray, un contenedor creado en esta práctica. Lo mismo ocurre con `Muestra<S>`, la «muestra de S» del apartado 3.
 >
-> **Un chip analiza muestras de su mismo tipo.** Un `Microarray<Lectura>` analiza muestras `Muestra<Lectura>`, como las de un fichero FASTA, y un `Microarray<Proteina>`, muestras `Muestra<Proteina>`. Ya ha visto que un objeto de una subclase se puede usar donde se espera uno de la superclase: una sonda, que busca en una `Lectura`, busca también en una `LecturaConCalidad`. Pero esto no vale para el tipo entre paréntesis angulares (`<` y `>`): una `Muestra<LecturaConCalidad>` no es una subclase de `Muestra<Lectura>`, aunque `LecturaConCalidad` sea una subclase de `Lectura`, y el compilador no deja analizarla con un `Microarray<Lectura>`. Ahí los tipos tienen que coincidir exactamente. **Para las muestras FASTQ, use la versión «para FASTQ» de cada chip de sondas de `DatosEjemplo`**, que es un `Microarray<LecturaConCalidad>`: `chipDePruebaParaFastq`, `panelDePatogenosParaFastq` o, para sus propias sondas, `chipParaFastq`. En ellos, cada sonda se envuelve en un `ReconocedorFiable`: con fiabilidad mínima 0, puede dar por hecho que reconoce exactamente las mismas lecturas que la sonda.
+> **Un chip analiza muestras de su mismo tipo.** Un `Microarray<Lectura>` analiza muestras `Muestra<Lectura>` (como las de un fichero FASTA), y un `Microarray<Proteina>`, muestras `Muestra<Proteina>`. Aunque `LecturaConCalidad` es una subclase de `Lectura`, esa relación **no** se traslada a los tipos genéricos: una `Muestra<LecturaConCalidad>` no es una subclase de `Muestra<Lectura>`, así que el compilador no permite analizarla con un `Microarray<Lectura>`. Entre `<` y `>`, los tipos tienen que coincidir exactamente.
+>
+> **Para analizar muestras FASTQ**, use la versión «para FASTQ» de cada chip en `DatosEjemplo`, que devuelve un `Microarray<LecturaConCalidad>`: `chipDePruebaParaFastq`, `panelDePatogenosParaFastq` o, para sus propias sondas, `chipParaFastq`. En estos chips cada sonda va envuelta en un `ReconocedorFiable` (con fiabilidad mínima 0, reconoce exactamente las mismas lecturas que la sonda original).
 
 **Pasos:**
 
-1. Consulte en la documentación (no en su código) la clase `Motivo`, de la carpeta `auxiliar`: es el otro tipo de reconocedor, y reconoce en una proteína un patrón con la notación de la base de datos PROSITE (<https://prosite.expasy.org>). Por ejemplo, el patrón `N-{P}-[ST]-{P}` es una `N`, cualquier aminoácido salvo `P`, una `S` o una `T`, y cualquiera salvo `P`. Fíjese en que implementa la misma interfaz que su `Sonda`, pero para otro tipo de secuencia: `Reconocedor<Proteina>`.
+1. **Consulte la documentación de `Motivo`** (en la carpeta `auxiliar`, sin entrar en su código fuente):
+   - Es un reconocedor de patrones en proteínas que usa la notación de la base de datos [PROSITE](https://prosite.expasy.org).
+   - Fíjese en que implementa la misma interfaz que `Sonda`, pero para proteínas: `Reconocedor<Proteina>`. No hace falta que entienda cómo realiza la búsqueda por dentro.
+   - En la notación PROSITE los elementos del patrón van separados por guiones. Por ejemplo, `N-{P}-[ST]-{P}` busca cuatro aminoácidos seguidos: una `N`, cualquiera salvo `P` (`{P}`), una `S` o una `T` (`[ST]`), y de nuevo cualquiera salvo `P` (`{P}`).
 
-   No hace falta que entienda cómo busca el patrón.
 
-   Abra también con Eclipse el panel de motivos, `datos/motivos.dat` (con doble clic, o con el botón derecho ➤ _Open With ➤ Text Editor_): cada entrada tiene varias líneas, que empiezan con un código de dos letras (`ID` para el nombre, `PA` para el patrón…), y termina con `//`.
-2. Estudie el constructor de `Microarray`. Fíjese en que, para comprobar que no hay dos reconocedores con el mismo nombre, guarda los nombres en un conjunto (`Set<String>`): su método `add` devuelve `false` si el nombre ya estaba.
-3. **Desarrolle `Map<String, Integer> contar(Muestra<S> muestra)`**: devuelve un mapa (un `HashMap`) con una entrada por reconocedor, con su nombre y el número de secuencias de la muestra que reconoce.
+2. **Abra el panel de motivos `datos/motivos.dat` en Eclipse** (con doble clic, o con botón derecho ➤ _Open With ➤ Text Editor_). Verá que cada motivo ocupa varias líneas y termina con `//`. Las líneas empiezan por un código de dos letras:
+   - `CC`: comentarios (como la cabecera del principio del fichero).
+   - `ID`: nombre del motivo.
+   - `AC`: código de acceso en PROSITE.
+   - `DE`: descripción breve.
+   - `PA`: el patrón que se busca (por ejemplo, `N-{P}-[ST]-{P}.`).
+   
+3. Estudie el constructor de `Microarray`. Fíjese en que, para comprobar que no hay dos reconocedores con el mismo nombre, guarda los nombres en un conjunto (`Set<String>`): su método `add` devuelve `false` si el nombre ya estaba.
+
+4. **Desarrolle `Map<String, Integer> contar(Muestra<S> muestra)`**: devuelve un mapa (un `HashMap`) con una entrada por reconocedor, donde la clave es su nombre y el valor es el número de secuencias de la muestra que reconoce.
 
    Recorra con un índice los reconocedores del chip (`reconocedores.size()` y `reconocedores.get(i)`) y, para cada uno, las secuencias de la muestra (`muestra.getNumeroSecuencias()` y `muestra.getSecuencia(j)`). Fíjese en que así no necesita escribir el tipo `S` en ningún sitio. Pase `muestra.getSecuencia(j)` directamente a `reconoce`, sin guardarla antes en una variable: si la guardara en una variable de tipo `Secuencia`, el compilador no le dejaría pasarla a `reconoce`, que solo admite secuencias del tipo del chip.
 
    Como en la práctica 2, `reconoce` puede lanzar una excepción: si no se puede saber si un reconocedor reconoce una secuencia, no se cuenta. Pero no la oculte: escriba en la consola, con `IO.println`, un mensaje con el nombre del reconocedor y el motivo (el mensaje de la excepción), por ejemplo, `No se sabe si VirusA reconoce una secuencia: …`.
+
 4. Estudie `analizar`, que se proporciona hecho y guarda el resultado de `contar` en un `Analisis`. De la clase `Analisis`, estudie por ahora solo el método `detectados`, que recorre el mapa para obtener el conjunto de los reconocedores que reconocen, al menos, un número de secuencias; el resto de la clase lo verá en el apartado 7.
+
 5. Ejecute `PruebaMicroarray`. Fíjese en que el mismo método `contar`, que usted ha escrito una sola vez, cuenta con sondas en lecturas, con motivos en proteínas y con reconocedores fiables en lecturas con calidad. El microarray no sabe qué tipo de reconocedores tiene: solo sabe que son reconocedores, y les pide que reconozcan secuencias con `reconoce`; cada clase lo hace a su manera. Esto es el **polimorfismo**: el mismo código funciona con objetos de clases distintas.
 
 ### 5. Leer ficheros FASTQ
